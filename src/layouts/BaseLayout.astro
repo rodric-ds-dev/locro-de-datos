@@ -9,6 +9,7 @@ import { Font } from 'astro:assets';
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import '../styles/global.css';
 import { idiomaDesdeUrl, usarTraducciones } from '../i18n/ui';
+import HechoAPulso from '../components/HechoAPulso.astro';
 
 interface Props {
   /** Título de la página (se le añade " · Locro de Datos"). */
@@ -50,10 +51,20 @@ const anio = new Date().getFullYear();
     <a class="solo-lectores saltar" href="#contenido">{t('nav.saltar')}</a>
 
     <header class="cabecera contenedor">
-      <a class="marca" href={getRelativeLocaleUrl(idioma, '')}>
-        <span class="marca-nombre">{t('sitio.nombre')}</span>
-        <span class="marca-firma">{t('sitio.firma')}</span>
-      </a>
+      <div class="marca">
+        <a class="marca-nombre" href={getRelativeLocaleUrl(idioma, '')}>{t('sitio.nombre')}</a>
+        <span class="marca-firma">
+          {t('sitio.firma')}
+          {/* El corazón lleva a la nota sobre el principio "Hecho a pulso". */}
+          <a
+            class="marca-pulso"
+            href={getRelativeLocaleUrl(idioma, 'sobre-mi') + '#hecho-a-pulso'}
+            title={t('pie.hechoAPulso')}
+          >
+            <HechoAPulso tamano="mini" />
+          </a>
+        </span>
+      </div>
       <nav aria-label="Principal">
         <ul>
           {
@@ -82,8 +93,7 @@ const anio = new Date().getFullYear();
         <p class="pie-lema">{t('sitio.lema')}</p>
       </div>
       <div class="pie-derecha">
-        {/* Paso 4: aquí irá el elemento animado "Hecho a pulso". */}
-        <p class="pie-pulso">{t('pie.hechoAPulso')}</p>
+        <HechoAPulso />
         <p class="pie-copy">© {anio} Rodrigo Crespo</p>
       </div>
     </footer>
@@ -122,6 +132,7 @@ const anio = new Date().getFullYear();
   }
 
   .marca-nombre {
+    text-decoration: none;
     font-family: var(--fuente-titulos);
     font-size: 1.6rem;
     font-weight: 700;
@@ -129,8 +140,23 @@ const anio = new Date().getFullYear();
   }
 
   .marca-firma {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
     font-size: 0.85rem;
     color: var(--tinta-suave);
+  }
+
+  .marca-pulso {
+    display: inline-flex;
+    text-decoration: none;
+  }
+
+  .pie-derecha {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.6rem;
   }
 
   nav ul {
@@ -181,13 +207,9 @@ const anio = new Date().getFullYear();
     color: var(--tinta-suave);
   }
 
-  .pie-derecha {
-    text-align: right;
-  }
-
   @media (max-width: 30rem) {
     .pie-derecha {
-      text-align: left;
+      align-items: flex-start;
     }
   }
 </style>
