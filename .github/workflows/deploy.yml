@@ -1,0 +1,65 @@
+# Despliegue automático en GitHub Pages.
+# Cada vez que subes cambios a la rama `main` (git push), GitHub:
+#   1. descarga el código en una máquina temporal,
+#   2. instala las dependencias y compila el sitio (npm run build → carpeta dist/),
+#   3. publica dist/ en GitHub Pages (locrodatos.com).
+# Puedes ver cada ejecución en la pestaña "Actions" del repositorio.
+
+name: Publicar en GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  # Permite lanzarlo a mano desde la pestaña "Actions" (botón "Run workflow").
+  workflow_dispatch:
+
+# Permisos mínimos que necesita GitHub Pages para publicar.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Si haces dos push seguidos, no se cancela un despliegue a medias.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  compilar:
+    name: Compilar el sitio
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v7
+
+      - name: Instalar Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Revisar errores de código
+        run: npx astro check
+
+      - name: Compilar
+        run: npm run build
+
+      - name: Preparar los archivos para Pages
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  publicar:
+    name: Publicar
+    needs: compilar
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - name: Publicar en GitHub Pages
+        id: despliegue
+        uses: actions/deploy-pages@v5

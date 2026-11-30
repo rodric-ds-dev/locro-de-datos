@@ -6,6 +6,10 @@ import mdx from '@astrojs/mdx';
 
 // https://astro.build/config
 export default defineConfig({
+  // Dirección pública del sitio: Astro la usa para generar enlaces absolutos
+  // (p. ej. al compartir en redes). Como usamos dominio propio, no hace falta `base`.
+  site: 'https://locrodatos.com',
+
   integrations: [react(), mdx()],
 
   // Idiomas: español por defecto (URLs sin prefijo, p. ej. /sobre-mi)
