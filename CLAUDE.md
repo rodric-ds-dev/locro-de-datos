@@ -92,7 +92,11 @@ los textos los escribe Rodrigo; la IA ayuda con el código.
 
 ### Elemento "Hecho a pulso"
 
-Debe ser visible en todo el sitio: en el pie de página y, si encaja, junto al
-logo o título. Lleva la frase "Hecho a pulso" y una pequeña línea de latido (tipo
-electrocardiograma) que se transforma en una línea de gráfico. Es sutil y usa la
-paleta de la marca.
+Componente `src/components/HechoAPulso.astro`, solo en la cabecera (debajo del
+título; no va en el pie). Ciclo de 7,5 s en bucle: se dibuja un latido
+(electrocardiograma) en tinta suave, la línea traza un corazón en ají que late
+dos veces, desaparece en un "¡puf!" de chispas (ají y achiote) y en su lugar
+aparece la frase **"Made with a heartbeat"** (Fraunces cursiva), que luego se
+desvanece. Enlaza a la nota del principio en "Sobre mí" (`#hecho-a-pulso`).
+Con "reducir movimiento" se muestra quieto. El nombre del principio sigue siendo
+"Hecho a pulso"; la frase visible está en `src/i18n/ui.ts` (`marca.hechoAPulso`).
