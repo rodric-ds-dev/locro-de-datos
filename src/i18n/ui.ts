@@ -19,7 +19,7 @@ export const ui = {
     'nav.articulos': 'Artículos',
     'nav.sobreMi': 'Sobre mí',
     'nav.saltar': 'Saltar al contenido',
-    'pie.hechoAPulso': 'Hecho a pulso',
+    'marca.hechoAPulso': 'Hecho a pulso',
   },
   en: {
     'sitio.nombre': 'Locro de Datos',
@@ -29,7 +29,7 @@ export const ui = {
     'nav.articulos': 'Stories',
     'nav.sobreMi': 'About me',
     'nav.saltar': 'Skip to content',
-    'pie.hechoAPulso': '[ESCRIBE AQUÍ: "Hecho a pulso" en inglés]',
+    'marca.hechoAPulso': '[ESCRIBE AQUÍ: "Hecho a pulso" en inglés]',
   },
 } as const;
 

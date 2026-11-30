@@ -56,12 +56,8 @@ const anio = new Date().getFullYear();
         <span class="marca-firma">
           {t('sitio.firma')}
           {/* El corazón lleva a la nota sobre el principio "Hecho a pulso". */}
-          <a
-            class="marca-pulso"
-            href={getRelativeLocaleUrl(idioma, 'sobre-mi') + '#hecho-a-pulso'}
-            title={t('pie.hechoAPulso')}
-          >
-            <HechoAPulso tamano="mini" />
+          <a class="marca-pulso" href={getRelativeLocaleUrl(idioma, 'sobre-mi') + '#hecho-a-pulso'}>
+            <HechoAPulso />
           </a>
         </span>
       </div>
@@ -93,7 +89,6 @@ const anio = new Date().getFullYear();
         <p class="pie-lema">{t('sitio.lema')}</p>
       </div>
       <div class="pie-derecha">
-        <HechoAPulso />
         <p class="pie-copy">© {anio} Rodrigo Crespo</p>
       </div>
     </footer>
@@ -153,10 +148,7 @@ const anio = new Date().getFullYear();
   }
 
   .pie-derecha {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 0.6rem;
+    align-self: flex-end;
   }
 
   nav ul {
@@ -207,9 +199,4 @@ const anio = new Date().getFullYear();
     color: var(--tinta-suave);
   }
 
-  @media (max-width: 30rem) {
-    .pie-derecha {
-      align-items: flex-start;
-    }
-  }
 </style>

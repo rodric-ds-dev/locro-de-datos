@@ -1,30 +1,25 @@
 ---
 /*
-  "Hecho a pulso": un latido (electrocardiograma) que sube, dibuja un corazón,
-  el corazón late dos veces y desaparece en un "¡puf!" de chispas. Luego el ciclo
-  vuelve a empezar (6 s). Todo es SVG + CSS: no necesita JavaScript.
+  "Hecho a pulso" (va en la cabecera, junto a la firma).
 
-  Props:
-  - tamano: 'normal' (pie de página, con texto) o 'mini' (junto al logo, sin texto)
-  - estatico: true para mostrarlo quieto (también se queda quieto solo si la
-    persona activó "reducir movimiento" en su sistema).
+  Ciclo de 7,5 s, en bucle:
+  1. se dibuja un latido (electrocardiograma),
+  2. la línea sube y traza un corazón, que se rellena y late dos veces,
+  3. ¡puf!: el corazón se esfuma en chispas,
+  4. en su lugar aparece la frase "Hecho a pulso", que luego se desvanece.
+
+  Todo es SVG + CSS: no necesita JavaScript. Si la persona activó "reducir
+  movimiento" en su sistema, se muestra quieto (latido + corazón).
 */
 import { idiomaDesdeUrl, usarTraducciones } from '../i18n/ui';
 
-interface Props {
-  tamano?: 'normal' | 'mini';
-  estatico?: boolean;
-}
-
-const { tamano = 'normal', estatico = false } = Astro.props;
 const t = usarTraducciones(idiomaDesdeUrl(Astro.url));
-const texto = t('pie.hechoAPulso');
+const texto = t('marca.hechoAPulso');
 
 // Latido (x 2–45) → línea base → curva que sube hasta el costado del corazón.
 const latido =
   'M2,18 L14,18 L17,15 L20,18 L23,18 L25,21 L28,4 L31,24 L34,18 L38,18 L41,14.5 L45,18 L60,18 C69,18 77.2,15.5 77.2,11';
-// Corazón, empezando y terminando en el mismo punto donde llega la curva.
-// (Es un 80 % del tamaño original, centrado en x=86, y=15.)
+// Corazón, empezando y terminando donde llega la curva del latido.
 const corazon =
   'M77.2,11 C77.2,5.4 83.6,5.4 86,10.2 C88.4,5.4 94.8,5.4 94.8,11 C94.8,15.8 89.2,19 86,23 C82.8,19 77.2,15.8 77.2,11 Z';
 
@@ -38,16 +33,10 @@ const chispas = Array.from({ length: 8 }, (_, i) => {
     color: i % 2 === 0 ? 'var(--aji)' : 'var(--achiote)',
   };
 });
-
-const [ancho, alto] = tamano === 'mini' ? [58, 16] : [104, 29];
 ---
 
-<span
-  class:list={['pulso', `pulso--${tamano}`, { 'pulso--estatico': estatico }]}
-  role="img"
-  aria-label={texto}
->
-  <svg viewBox="0 0 100 28" width={ancho} height={alto} aria-hidden="true">
+<span class="pulso" role="img" aria-label={texto}>
+  <svg viewBox="0 0 100 28" width="58" height="16" aria-hidden="true">
     <path class="latido" d={latido} pathLength="1" />
     <g class="corazon">
       <path d={corazon} pathLength="1" />
@@ -58,15 +47,14 @@ const [ancho, alto] = tamano === 'mini' ? [58, 16] : [104, 29];
       ))
     }
   </svg>
-  {tamano === 'normal' && <span class="pulso-texto">{texto}</span>}
+  <span class="pulso-texto" aria-hidden="true">{texto}</span>
 </span>
 
 <style>
   .pulso {
+    position: relative;
     display: inline-flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 0.15rem;
+    align-items: center;
     vertical-align: middle;
   }
 
@@ -74,33 +62,35 @@ const [ancho, alto] = tamano === 'mini' ? [58, 16] : [104, 29];
     overflow: visible;
   }
 
+  /* La frase aparece encima del espacio que dejó el dibujo. */
   .pulso-texto {
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--tinta-suave);
+    position: absolute;
+    left: 0;
+    top: 50%;
+    white-space: nowrap;
+    font-family: var(--fuente-titulos);
+    font-style: italic;
+    color: var(--tinta);
+    opacity: 0;
+    transform: translate(-4px, -50%);
+    animation: texto-ciclo 7.5s ease-out infinite;
+    pointer-events: none;
   }
 
   /* ── Trazos ── */
   .latido,
   .corazon path {
     fill: none;
-    stroke-width: 1.6;
+    stroke-width: 2.6;
     stroke-linecap: round;
     stroke-linejoin: round;
     stroke-dasharray: 1;
   }
 
-  .pulso--mini .latido,
-  .pulso--mini .corazon path {
-    stroke-width: 2.6;
-  }
-
   .latido {
     stroke: var(--tinta-suave);
     stroke-dashoffset: 1;
-    animation: latido-ciclo 6s linear infinite;
+    animation: latido-ciclo 7.5s linear infinite;
   }
 
   /* El corazón es el único "acento puntual" en ají, como manda la marca. */
@@ -109,84 +99,75 @@ const [ancho, alto] = tamano === 'mini' ? [58, 16] : [104, 29];
     fill: var(--aji);
     fill-opacity: 0;
     stroke-dashoffset: 1;
-    animation: corazon-trazo 6s linear infinite;
+    animation: corazon-trazo 7.5s linear infinite;
   }
 
   .corazon {
     transform-box: fill-box;
     transform-origin: center;
-    animation: corazon-ciclo 6s linear infinite;
+    animation: corazon-ciclo 7.5s linear infinite;
   }
 
   .chispa {
     opacity: 0;
-    animation: chispa-ciclo 6s ease-out infinite;
+    animation: chispa-ciclo 7.5s ease-out infinite;
   }
 
   /*
-    Línea de tiempo (6 s):
-    0–32 %   se dibuja el latido
-    32–48 %  se dibuja el corazón
-    48–62 %  el corazón se rellena y late dos veces (pum-pum)
-    66–78 %  ¡puf!: el corazón crece y se esfuma, saltan chispas, el latido se apaga
-    78–100 % pausa en blanco
+    Línea de tiempo (7,5 s):
+    0–25,6 %     (0–1,9 s)   se dibuja el latido
+    25,6–38,4 %  (1,9–2,9 s) se dibuja el corazón
+    38,4–48,8 %  (2,9–3,7 s) el corazón se rellena y late dos veces
+    52,8–64 %    (4–4,8 s)   ¡puf!: el corazón se esfuma, chispas, el latido se apaga
+    60–98 %      (4,5–7,4 s) aparece "Hecho a pulso", se queda y se desvanece
   */
   @keyframes latido-ciclo {
     0% { stroke-dashoffset: 1; opacity: 1; }
-    32% { stroke-dashoffset: 0; opacity: 1; }
-    66% { stroke-dashoffset: 0; opacity: 1; }
-    76% { stroke-dashoffset: 0; opacity: 0; }
+    25.6% { stroke-dashoffset: 0; opacity: 1; }
+    52.8% { stroke-dashoffset: 0; opacity: 1; }
+    60.8% { stroke-dashoffset: 0; opacity: 0; }
     100% { stroke-dashoffset: 1; opacity: 0; }
   }
 
   @keyframes corazon-trazo {
-    0%, 32% { stroke-dashoffset: 1; fill-opacity: 0; }
-    48% { stroke-dashoffset: 0; fill-opacity: 0; }
-    54% { stroke-dashoffset: 0; fill-opacity: 0.9; }
+    0%, 25.6% { stroke-dashoffset: 1; fill-opacity: 0; }
+    38.4% { stroke-dashoffset: 0; fill-opacity: 0; }
+    43.2% { stroke-dashoffset: 0; fill-opacity: 0.9; }
     100% { stroke-dashoffset: 0; fill-opacity: 0.9; }
   }
 
   @keyframes corazon-ciclo {
-    0%, 48% { transform: scale(1); opacity: 1; }
-    51% { transform: scale(1.22); }
-    54% { transform: scale(1); }
-    57% { transform: scale(1.14); }
-    61% { transform: scale(1); }
-    66% { transform: scale(1); opacity: 1; animation-timing-function: ease-out; }
-    76% { transform: scale(1.8); opacity: 0; }
+    0%, 38.4% { transform: scale(1); opacity: 1; }
+    40.8% { transform: scale(1.22); }
+    43.2% { transform: scale(1); }
+    45.6% { transform: scale(1.14); }
+    48.8% { transform: scale(1); }
+    52.8% { transform: scale(1); opacity: 1; animation-timing-function: ease-out; }
+    60.8% { transform: scale(1.8); opacity: 0; }
     100% { transform: scale(1); opacity: 0; }
   }
 
   @keyframes chispa-ciclo {
-    0%, 66% { opacity: 0; transform: translate(0, 0); }
-    68% { opacity: 1; transform: translate(0, 0); }
-    80% { opacity: 0; transform: translate(var(--dx), var(--dy)); }
+    0%, 52.8% { opacity: 0; transform: translate(0, 0); }
+    54.4% { opacity: 1; transform: translate(0, 0); }
+    64% { opacity: 0; transform: translate(var(--dx), var(--dy)); }
     100% { opacity: 0; transform: translate(var(--dx), var(--dy)); }
   }
 
-  /* ── Versión quieta: latido + corazón relleno, sin chispas ── */
-  .pulso--estatico .latido,
-  .pulso--estatico .corazon path,
-  .pulso--estatico .corazon,
-  .pulso--estatico .chispa {
-    animation: none;
+  @keyframes texto-ciclo {
+    0%, 60% { opacity: 0; transform: translate(-4px, -50%); }
+    65% { opacity: 1; transform: translate(0, -50%); }
+    92% { opacity: 1; transform: translate(0, -50%); }
+    98%, 100% { opacity: 0; transform: translate(0, -50%); }
   }
 
-  .pulso--estatico .latido,
-  .pulso--estatico .corazon path {
-    stroke-dasharray: none;
-    stroke-dashoffset: 0;
-  }
-
-  .pulso--estatico .corazon path {
-    fill-opacity: 0.9;
-  }
-
+  /* Con "reducir movimiento": latido + corazón relleno, quietos. */
   @media (prefers-reduced-motion: reduce) {
     .latido,
     .corazon path,
     .corazon,
-    .chispa {
+    .chispa,
+    .pulso-texto {
       animation: none !important;
     }
 
@@ -198,6 +179,10 @@ const [ancho, alto] = tamano === 'mini' ? [58, 16] : [104, 29];
 
     .corazon path {
       fill-opacity: 0.9;
+    }
+
+    .pulso-texto {
+      display: none;
     }
   }
 </style>
