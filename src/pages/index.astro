@@ -1,16 +1,31 @@
 ---
+// Portada. En el paso 5 aquí irá el listado de artículos.
+import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout>
+  <section class="contenedor columna-texto">
+    <h1>Locro de Datos</h1>
+    <p>[ESCRIBE AQUÍ: presentación breve del sitio para la portada]</p>
+    <p class="muestra">
+      Muestra de la paleta (temporal):
+      <span style="background: var(--achiote)">achiote</span>
+      <span style="background: var(--aguacate)">aguacate</span>
+      <span style="background: var(--cebolla)">cebolla morada</span>
+      <span style="background: var(--aji)">ají</span>
+      <span style="background: var(--tinta)">tinta</span>
+    </p>
+    <p><a href="/sobre-mi">Un enlace de ejemplo</a> · <a class="boton" href="#">Un botón</a></p>
+  </section>
+</BaseLayout>
+
+<style>
+  .muestra span {
+    display: inline-block;
+    margin: 0.15rem;
+    padding: 0.1rem 0.6rem;
+    border-radius: 4px;
+    color: #fff;
+    font-size: 0.85rem;
+  }
+</style>

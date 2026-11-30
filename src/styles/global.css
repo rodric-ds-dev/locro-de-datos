@@ -1,0 +1,161 @@
+/*
+  Estilos globales de Locro de Datos.
+  Los colores y medidas se definen una sola vez como "variables CSS" (las que
+  empiezan con --). En el resto del sitio se usan con var(--nombre), así un cambio
+  aquí se aplica en todas partes.
+*/
+
+:root {
+  /* ── Paleta de marca ─────────────────────────────── */
+  --crema: #fbf6ec;          /* Crema de queso: fondo */
+  --achiote: #e89b2e;        /* Marca, enlaces; serie 1. ¡No para texto! */
+  --aguacate: #5b7f3a;       /* Botones; serie 2 */
+  --cebolla: #7a3e6b;        /* Cebolla morada: serie 3 */
+  --aji: #c8372d;            /* Solo acento puntual. Nunca serie de gráfico */
+  --tinta: #2b2420;          /* Texto, ejes */
+
+  /* Derivados (para matices; siempre a partir de la paleta) */
+  --tinta-suave: #5e544c;    /* Texto secundario: fechas, pies de gráfico */
+  --linea: rgb(43 36 32 / 0.14);       /* Bordes y separadores */
+  --cuadricula: rgb(43 36 32 / 0.07);  /* Cuadrícula de gráficos, muy suave */
+  --crema-honda: #f4ecdb;    /* Fondo de bloques destacados */
+
+  /* Orden fijo de series en gráficos: achiote → aguacate → cebolla morada */
+  --serie-1: var(--achiote);
+  --serie-2: var(--aguacate);
+  --serie-3: var(--cebolla);
+
+  /* ── Tipografía ──────────────────────────────────── */
+  --fuente-titulos: var(--font-fraunces), Georgia, serif;
+  --fuente-texto: var(--font-inter), system-ui, sans-serif;
+
+  /* ── Medidas ─────────────────────────────────────── */
+  --ancho-texto: 40rem;      /* Ancho cómodo de lectura (~70 caracteres) */
+  --ancho-amplio: 64rem;     /* Para gráficos que piden más espacio */
+  --margen-lateral: 1.25rem;
+}
+
+/* ── Base ─────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--crema);
+  color: var(--tinta);
+  font-family: var(--fuente-texto);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--fuente-titulos);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); }
+h2 { font-size: clamp(1.6rem, 3.2vw, 2.1rem); }
+h3 { font-size: 1.3rem; }
+
+p {
+  text-wrap: pretty;
+}
+
+/*
+  Enlaces: el achiote tiene poco contraste sobre crema, así que el texto del
+  enlace va en tinta y el achiote aparece en el subrayado grueso. Así se
+  mantiene el color de marca sin sacrificar la legibilidad.
+*/
+a {
+  color: var(--tinta);
+  text-decoration-line: underline;
+  text-decoration-color: var(--achiote);
+  text-decoration-thickness: 0.14em;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color 0.15s;
+}
+
+a:hover {
+  text-decoration-color: var(--tinta);
+}
+
+:focus-visible {
+  outline: 3px solid var(--cebolla);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Números tabulares: todas las cifras ocupan el mismo ancho (se alinean en
+   tablas y ejes). */
+.numeros,
+table,
+time,
+svg text {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Botón de marca. Texto blanco sobre aguacate para que el contraste sea
+   suficiente (con crema quedaba justo por debajo del mínimo recomendado). */
+.boton {
+  display: inline-block;
+  padding: 0.6em 1.1em;
+  border-radius: 999px;
+  background: var(--aguacate);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.boton:hover {
+  background: #4c6b30;
+}
+
+/* Texto solo para lectores de pantalla */
+.solo-lectores {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Contenedores de ancho */
+.contenedor {
+  width: 100%;
+  max-width: calc(var(--ancho-amplio) + 2 * var(--margen-lateral));
+  margin-inline: auto;
+  padding-inline: var(--margen-lateral);
+}
+
+.columna-texto {
+  max-width: var(--ancho-texto);
+  margin-inline: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

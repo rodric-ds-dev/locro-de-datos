@@ -1,0 +1,193 @@
+---
+/*
+  Plantilla base: el "marco" que comparten todas las páginas.
+  Incluye el <head> (título, descripción, fuentes), la cabecera con el logo y
+  la navegación, el pie de página, y un <slot /> donde va el contenido propio
+  de cada página.
+*/
+import { Font } from 'astro:assets';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import '../styles/global.css';
+import { idiomaDesdeUrl, usarTraducciones } from '../i18n/ui';
+
+interface Props {
+  /** Título de la página (se le añade " · Locro de Datos"). */
+  titulo?: string;
+  /** Descripción corta para buscadores y redes sociales. */
+  descripcion?: string;
+}
+
+const idioma = idiomaDesdeUrl(Astro.url);
+const t = usarTraducciones(idioma);
+
+const { titulo, descripcion = t('sitio.lema') } = Astro.props;
+const tituloCompleto = titulo ? `${titulo} · ${t('sitio.nombre')}` : t('sitio.nombre');
+
+const enlaces = [
+  { href: getRelativeLocaleUrl(idioma, ''), texto: t('nav.articulos') },
+  { href: getRelativeLocaleUrl(idioma, 'sobre-mi'), texto: t('nav.sobreMi') },
+];
+const rutaActual = Astro.url.pathname.replace(/\/$/, '') || '/';
+const anio = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang={idioma}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tituloCompleto}</title>
+    <meta name="description" content={descripcion} />
+    <meta property="og:title" content={tituloCompleto} />
+    <meta property="og:description" content={descripcion} />
+    <meta name="theme-color" content="#FBF6EC" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <Font cssVariable="--font-fraunces" preload />
+    <Font cssVariable="--font-inter" preload />
+  </head>
+
+  <body>
+    <a class="solo-lectores saltar" href="#contenido">{t('nav.saltar')}</a>
+
+    <header class="cabecera contenedor">
+      <a class="marca" href={getRelativeLocaleUrl(idioma, '')}>
+        <span class="marca-nombre">{t('sitio.nombre')}</span>
+        <span class="marca-firma">{t('sitio.firma')}</span>
+      </a>
+      <nav aria-label="Principal">
+        <ul>
+          {
+            enlaces.map(({ href, texto }) => {
+              const actual = (href.replace(/\/$/, '') || '/') === rutaActual;
+              return (
+                <li>
+                  <a href={href} aria-current={actual ? 'page' : undefined}>
+                    {texto}
+                  </a>
+                </li>
+              );
+            })
+          }
+        </ul>
+      </nav>
+    </header>
+
+    <main id="contenido">
+      <slot />
+    </main>
+
+    <footer class="pie contenedor">
+      <div>
+        <p class="pie-nombre">{t('sitio.nombre')}</p>
+        <p class="pie-lema">{t('sitio.lema')}</p>
+      </div>
+      <div class="pie-derecha">
+        {/* Paso 4: aquí irá el elemento animado "Hecho a pulso". */}
+        <p class="pie-pulso">{t('pie.hechoAPulso')}</p>
+        <p class="pie-copy">© {anio} Rodrigo Crespo</p>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .saltar:focus {
+    position: fixed;
+    top: 0.5rem;
+    left: 0.5rem;
+    width: auto;
+    height: auto;
+    clip: auto;
+    padding: 0.5rem 1rem;
+    background: var(--tinta);
+    color: var(--crema);
+    z-index: 10;
+  }
+
+  .cabecera {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem 2rem;
+    padding-block: 1.5rem;
+    border-bottom: 1px solid var(--linea);
+  }
+
+  .marca {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    line-height: 1.1;
+  }
+
+  .marca-nombre {
+    font-family: var(--fuente-titulos);
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+
+  .marca-firma {
+    font-size: 0.85rem;
+    color: var(--tinta-suave);
+  }
+
+  nav ul {
+    display: flex;
+    gap: 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  nav a {
+    font-weight: 500;
+    text-decoration-color: transparent;
+  }
+
+  nav a:hover,
+  nav a[aria-current='page'] {
+    text-decoration-color: var(--achiote);
+  }
+
+  main {
+    min-height: 60vh;
+  }
+
+  .pie {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-top: 5rem;
+    padding-block: 2.5rem;
+    border-top: 1px solid var(--linea);
+    font-size: 0.9rem;
+  }
+
+  .pie p {
+    margin: 0;
+  }
+
+  .pie-nombre {
+    font-family: var(--fuente-titulos);
+    font-size: 1.2rem;
+    font-weight: 700;
+  }
+
+  .pie-lema,
+  .pie-copy {
+    color: var(--tinta-suave);
+  }
+
+  .pie-derecha {
+    text-align: right;
+  }
+
+  @media (max-width: 30rem) {
+    .pie-derecha {
+      text-align: left;
+    }
+  }
+</style>
