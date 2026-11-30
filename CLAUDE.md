@@ -51,7 +51,9 @@ los textos los escribe Rodrigo; la IA ayuda con el código.
 
 ## Identidad de marca
 
-- **Nombre:** Locro de Datos. **Firma:** "por Rodrigo Crespo".
+- **Nombre:** Locro de Datos. **Firma:** "por Rodrigo Crespo" (para firmar
+  artículos; no va en la cabecera del sitio).
+- **Pie de página:** "© {año} rodric-ds-dev".
 - **Lema:** "Historias con datos, servidas calientes."
 - **Tono:** curioso, claro y cercano. Se tutea al lector (también en los textos de
   interfaz).
