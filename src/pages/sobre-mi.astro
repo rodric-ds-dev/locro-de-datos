@@ -1,29 +1,24 @@
 ---
-/*
-  Página "Sobre mí". Todo el texto lo escribe Rodrigo: reemplaza cada
-  [ESCRIBE AQUÍ: ...] por tu propio texto.
-*/
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
-
-<BaseLayout titulo="Sobre mí" descripcion="[ESCRIBE AQUÍ: una frase que te describa, para buscadores y redes]">
+<BaseLayout titulo="Sobre mí" descripcion="Rodrigo Crespo, científico de datos en Ecuador. Cuento historias con datos y gráficos interactivos sobre fútbol, música, comida y más.">
   <article class="contenedor columna-texto sobre-mi">
     <h1>Sobre mí</h1>
 
-    <p class="entradilla">[ESCRIBE AQUÍ: quién eres, en una o dos frases]</p>
+    <p class="entradilla">Soy Rodrigo Crespo, científico de datos en Ecuador. Me gusta hacerle preguntas a los datos y contar lo que responden de forma que cualquiera lo entienda.</p>
 
-    <p>[ESCRIBE AQUÍ: tu historia, qué haces como científico de datos en Ecuador y qué te interesa contar con datos]</p>
+    <p>Llevo 8 años convirtiendo datos en decisiones. Pero las preguntas que más me entusiasman aparecen fuera del trabajo: ¿cuánto pesa la altura de Quito en un partido?, ¿de qué hablan las canciones que más escuchamos?, ¿cómo cambia una ciudad vista desde un mapa? Me interesan especialmente el forecasting, la geoanalítica, la música, el fútbol y la comida.</p>
 
-    <p>[ESCRIBE AQUÍ: qué va a encontrar el lector en Locro de Datos]</p>
+    <p>En Locro de Datos vas a encontrar historias visuales: ensayos con gráficos interactivos que responden una pregunta concreta, con datos reales y sin jerga. Y para quien quiera ver la cocina por dentro, cada historia viene con su «Detrás de la receta»: de dónde salieron los datos y cómo los analicé.</p>
 
     <!-- El corazón de la cabecera enlaza a esta sección (#hecho-a-pulso). -->
     <section id="hecho-a-pulso" class="nota-pulso">
       <h2>Hecho a pulso</h2>
-      <p>[ESCRIBE AQUÍ: la nota sobre el principio "Hecho a pulso": las ideas, los análisis y los textos los escribes tú; la IA te ayuda con el código]</p>
+      <p>Este sitio tiene una regla: las preguntas, los análisis y las palabras finales son míos. Uso inteligencia artificial como herramienta, sobre todo para programar el sitio y como un editor que me ayuda a pulir, pero no para pensar por mí ni para escribir las historias. Lo que lees aquí lo pensé, lo revisé y lo firmo yo.</p>
     </section>
 
     <h2>Contacto</h2>
-    <p>[ESCRIBE AQUÍ: cómo contactarte y tus enlaces (GitHub, LinkedIn, correo…)]</p>
+    <p>¿Tienes una pregunta que te gustaría ver respondida con datos, encontraste un error o quieres colaborar? Escríbeme a <a href="mailto:[hola@locrodatos.com]">hola@locrodatos.com</a>. También me encuentras en <a href="[https://www.linkedin.com/in/rodri-crespo/]">LinkedIn</a>.</p>
   </article>
 </BaseLayout>
 
