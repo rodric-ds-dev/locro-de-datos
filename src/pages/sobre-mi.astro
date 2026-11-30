@@ -1,0 +1,63 @@
+---
+/*
+  Página "Sobre mí". Todo el texto lo escribe Rodrigo: reemplaza cada
+  [ESCRIBE AQUÍ: ...] por tu propio texto.
+*/
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout titulo="Sobre mí" descripcion="[ESCRIBE AQUÍ: una frase que te describa, para buscadores y redes]">
+  <article class="contenedor columna-texto sobre-mi">
+    <h1>Sobre mí</h1>
+
+    <p class="entradilla">[ESCRIBE AQUÍ: quién eres, en una o dos frases]</p>
+
+    <p>[ESCRIBE AQUÍ: tu historia, qué haces como científico de datos en Ecuador y qué te interesa contar con datos]</p>
+
+    <p>[ESCRIBE AQUÍ: qué va a encontrar el lector en Locro de Datos]</p>
+
+    <!-- El corazón de la cabecera enlaza a esta sección (#hecho-a-pulso). -->
+    <section id="hecho-a-pulso" class="nota-pulso">
+      <h2>Hecho a pulso</h2>
+      <p>[ESCRIBE AQUÍ: la nota sobre el principio "Hecho a pulso": las ideas, los análisis y los textos los escribes tú; la IA te ayuda con el código]</p>
+    </section>
+
+    <h2>Contacto</h2>
+    <p>[ESCRIBE AQUÍ: cómo contactarte y tus enlaces (GitHub, LinkedIn, correo…)]</p>
+  </article>
+</BaseLayout>
+
+<style>
+  .sobre-mi {
+    padding-top: 3rem;
+  }
+
+  .entradilla {
+    font-size: 1.25rem;
+    line-height: 1.5;
+    color: var(--tinta-suave);
+  }
+
+  .sobre-mi p {
+    font-size: 1.125rem;
+  }
+
+  .nota-pulso {
+    margin: 3rem 0;
+    padding: 1.5rem 1.75rem;
+    border-left: 3px solid var(--aji);
+    border-radius: 0 8px 8px 0;
+    background: var(--crema-honda);
+    /* Deja aire arriba al llegar desde el enlace del corazón */
+    scroll-margin-top: 2rem;
+  }
+
+  .nota-pulso h2 {
+    margin-top: 0;
+    font-size: 1.4rem;
+  }
+
+  .nota-pulso p {
+    margin-bottom: 0;
+  }
+</style>

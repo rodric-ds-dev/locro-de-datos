@@ -20,6 +20,12 @@ export const ui = {
     'nav.sobreMi': 'Sobre mí',
     'nav.saltar': 'Saltar al contenido',
     'marca.hechoAPulso': 'Made with a heartbeat',
+    'portada.titulo': 'Artículos',
+    'portada.vacia': 'Todavía no hay artículos publicados.',
+    'articulo.actualizado': 'Actualizado el',
+    'grafico.fuente': 'Fuente',
+    'grafico.verDatos': 'Ver los datos',
+    'grafico.ayudaTeclado': 'Usa las flechas izquierda y derecha para recorrer los datos.',
   },
   en: {
     'sitio.nombre': 'Locro de Datos',
@@ -30,6 +36,12 @@ export const ui = {
     'nav.sobreMi': 'About me',
     'nav.saltar': 'Skip to content',
     'marca.hechoAPulso': 'Made with a heartbeat',
+    'portada.titulo': 'Stories',
+    'portada.vacia': 'No stories published yet.',
+    'articulo.actualizado': 'Updated on',
+    'grafico.fuente': 'Source',
+    'grafico.verDatos': 'See the data',
+    'grafico.ayudaTeclado': 'Use the left and right arrow keys to move through the data.',
   },
 } as const;
 
@@ -46,4 +58,14 @@ export function usarTraducciones(idioma: Idioma) {
 export function idiomaDesdeUrl(url: URL): Idioma {
   const [, primerSegmento] = url.pathname.split('/');
   return primerSegmento in idiomas ? (primerSegmento as Idioma) : idiomaPorDefecto;
+}
+
+/** Formatea una fecha según el idioma: "30 de noviembre de 2026" / "November 30, 2026". */
+export function formatearFecha(fecha: Date, idioma: Idioma): string {
+  return fecha.toLocaleDateString(idioma === 'es' ? 'es-EC' : 'en-US', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
 }

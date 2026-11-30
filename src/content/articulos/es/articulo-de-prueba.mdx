@@ -1,0 +1,34 @@
+---
+# Frontmatter: los datos del artículo (los valida src/content.config.ts).
+titulo: "Artículo de prueba"
+descripcion: "Un artículo para comprobar que el texto en MDX y los gráficos de React + D3 funcionan juntos."
+fecha: 2026-11-30
+etiquetas: ["prueba"]
+# Cambia a `true` para que deje de publicarse (o bórralo cuando tengas tu primer artículo).
+borrador: false
+---
+
+{/* Así se importan componentes y datos dentro de un artículo MDX. */}
+import GraficoLineas from '../../../components/graficos/GraficoLineas.tsx';
+import datos from '../../../datos/ejemplo-series.json';
+
+[ESCRIBE AQUÍ: el párrafo de entrada del artículo.]
+
+## [ESCRIBE AQUÍ: un subtítulo]
+
+[ESCRIBE AQUÍ: el texto que presenta el gráfico.]
+
+{/*
+  `client:visible` convierte el gráfico en una "isla" interactiva: el resto de la
+  página es HTML estático y el JavaScript del gráfico solo se carga cuando el
+  lector llega hasta él.
+*/}
+<GraficoLineas
+  client:visible
+  datos={datos}
+  titulo="[ESCRIBE AQUÍ: título del gráfico que diga la conclusión]"
+  subtitulo="Datos de ejemplo, inventados para probar el gráfico · unidades"
+  fuente="datos de ejemplo"
+/>
+
+[ESCRIBE AQUÍ: el texto que sigue después del gráfico.]

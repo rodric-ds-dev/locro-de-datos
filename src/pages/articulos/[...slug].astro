@@ -1,0 +1,25 @@
+---
+/*
+  Página de cada artículo en español: /articulos/<nombre-del-archivo>.
+  Los corchetes en el nombre del archivo indican una ruta "dinámica": Astro
+  crea una página por cada artículo que devuelve getStaticPaths().
+*/
+import { render } from 'astro:content';
+import ArticuloLayout from '../../layouts/ArticuloLayout.astro';
+import { obtenerArticulos, slugDe } from '../../lib/articulos';
+
+export async function getStaticPaths() {
+  const articulos = await obtenerArticulos('es');
+  return articulos.map((articulo) => ({
+    params: { slug: slugDe(articulo) },
+    props: { articulo },
+  }));
+}
+
+const { articulo } = Astro.props;
+const { Content } = await render(articulo);
+---
+
+<ArticuloLayout articulo={articulo}>
+  <Content />
+</ArticuloLayout>

@@ -1,0 +1,97 @@
+---
+/*
+  Plantilla de artículo: título, entradilla, firma y fecha, y el cuerpo del
+  MDX con una tipografía cómoda para leer. Se apoya en BaseLayout (cabecera
+  y pie).
+*/
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from './BaseLayout.astro';
+import { formatearFecha, usarTraducciones } from '../i18n/ui';
+
+interface Props {
+  articulo: CollectionEntry<'articulos'>;
+}
+
+const { articulo } = Astro.props;
+const { titulo, descripcion, fecha, actualizado, idioma } = articulo.data;
+const t = usarTraducciones(idioma);
+---
+
+<BaseLayout titulo={titulo} descripcion={descripcion}>
+  <article class="articulo contenedor">
+    <header class="articulo-cabecera columna-texto">
+      <h1>{titulo}</h1>
+      <p class="articulo-entradilla">{descripcion}</p>
+      <p class="articulo-meta">
+        {t('sitio.firma')} · <time datetime={fecha.toISOString()}>{formatearFecha(fecha, idioma)}</time>
+        {
+          actualizado && (
+            <>
+              {' '}· {t('articulo.actualizado')}{' '}
+              <time datetime={actualizado.toISOString()}>{formatearFecha(actualizado, idioma)}</time>
+            </>
+          )
+        }
+      </p>
+    </header>
+
+    <div class="articulo-cuerpo columna-texto">
+      <slot />
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .articulo {
+    padding-top: 3rem;
+  }
+
+  .articulo-cabecera h1 {
+    margin: 0 0 1rem;
+  }
+
+  .articulo-entradilla {
+    margin: 0;
+    font-size: 1.25rem;
+    line-height: 1.5;
+    color: var(--tinta-suave);
+  }
+
+  .articulo-meta {
+    margin: 1.25rem 0 2.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--linea);
+    font-size: 0.9rem;
+    color: var(--tinta-suave);
+  }
+
+  /* El cuerpo del MDX: estos estilos se aplican al HTML que genera el MDX */
+  .articulo-cuerpo :global(h2) {
+    margin: 2.75rem 0 0.75rem;
+  }
+
+  .articulo-cuerpo :global(h3) {
+    margin: 2rem 0 0.5rem;
+  }
+
+  /* Solo los párrafos y listas del texto (hijos directos), no los de los gráficos */
+  .articulo-cuerpo > :global(p),
+  .articulo-cuerpo > :global(ul) > :global(li),
+  .articulo-cuerpo > :global(ol) > :global(li) {
+    font-size: 1.125rem;
+  }
+
+  .articulo-cuerpo :global(blockquote) {
+    margin: 2rem 0;
+    padding-left: 1.25rem;
+    border-left: 3px solid var(--achiote);
+    font-family: var(--fuente-titulos);
+    font-size: 1.3rem;
+    font-style: italic;
+  }
+
+  .articulo-cuerpo :global(img) {
+    max-width: 100%;
+    height: auto;
+  }
+</style>

@@ -1,31 +1,123 @@
 ---
-// Portada. En el paso 5 aquí irá el listado de artículos.
+// Portada: presentación breve + listado de artículos (del más nuevo al más antiguo).
+import { getRelativeLocaleUrl } from 'astro:i18n';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { obtenerArticulos, slugDe } from '../lib/articulos';
+import { formatearFecha, usarTraducciones } from '../i18n/ui';
+
+const idioma = 'es';
+const t = usarTraducciones(idioma);
+const articulos = await obtenerArticulos(idioma);
 ---
 
 <BaseLayout>
-  <section class="contenedor columna-texto">
-    <h1>Locro de Datos</h1>
-    <p>[ESCRIBE AQUÍ: presentación breve del sitio para la portada]</p>
-    <p class="muestra">
-      Muestra de la paleta (temporal):
-      <span style="background: var(--achiote)">achiote</span>
-      <span style="background: var(--aguacate)">aguacate</span>
-      <span style="background: var(--cebolla)">cebolla morada</span>
-      <span style="background: var(--aji)">ají</span>
-      <span style="background: var(--tinta)">tinta</span>
-    </p>
-    <p><a href="/sobre-mi">Un enlace de ejemplo</a> · <a class="boton" href="#">Un botón</a></p>
-  </section>
+  <div class="contenedor columna-texto portada">
+    <section class="presentacion">
+      <p class="lema">{t('sitio.lema')}</p>
+      <p>[ESCRIBE AQUÍ: presentación breve del sitio para la portada]</p>
+    </section>
+
+    <section aria-labelledby="titulo-articulos">
+      <h2 id="titulo-articulos" class="titulo-seccion">{t('portada.titulo')}</h2>
+      {
+        articulos.length === 0 ? (
+          <p>{t('portada.vacia')}</p>
+        ) : (
+          <ul class="lista-articulos">
+            {articulos.map((articulo) => (
+              <li>
+                <a class="tarjeta" href={getRelativeLocaleUrl(idioma, `articulos/${slugDe(articulo)}`)}>
+                  <time datetime={articulo.data.fecha.toISOString()}>
+                    {formatearFecha(articulo.data.fecha, idioma)}
+                  </time>
+                  <h3>
+                    {articulo.data.titulo}
+                    {articulo.data.borrador && <span class="borrador">borrador</span>}
+                  </h3>
+                  <p>{articulo.data.descripcion}</p>
+                </a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </section>
+  </div>
 </BaseLayout>
 
 <style>
-  .muestra span {
-    display: inline-block;
-    margin: 0.15rem;
-    padding: 0.1rem 0.6rem;
-    border-radius: 4px;
-    color: #fff;
+  .portada {
+    padding-top: 3rem;
+  }
+
+  .lema {
+    margin: 0 0 1rem;
+    font-family: var(--fuente-titulos);
+    font-size: clamp(1.8rem, 4.5vw, 2.6rem);
+    font-weight: 600;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  .titulo-seccion {
+    margin: 3.5rem 0 0.5rem;
+    font-family: var(--fuente-texto);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--tinta-suave);
+  }
+
+  .lista-articulos {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .lista-articulos li {
+    border-top: 1px solid var(--linea);
+  }
+
+  .tarjeta {
+    display: block;
+    padding: 1.5rem 0;
+    text-decoration: none;
+  }
+
+  .tarjeta time {
     font-size: 0.85rem;
+    color: var(--tinta-suave);
+  }
+
+  .tarjeta h3 {
+    margin: 0.3rem 0 0.4rem;
+    font-size: 1.6rem;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 0.08em;
+    text-underline-offset: 0.15em;
+    transition: text-decoration-color 0.15s;
+  }
+
+  .tarjeta:hover h3 {
+    text-decoration-color: var(--achiote);
+  }
+
+  .tarjeta p {
+    margin: 0;
+    color: var(--tinta-suave);
+  }
+
+  .borrador {
+    margin-left: 0.5rem;
+    padding: 0.1rem 0.45rem;
+    border: 1px dashed var(--aji);
+    border-radius: 4px;
+    font-family: var(--fuente-texto);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--aji);
+    vertical-align: middle;
   }
 </style>
