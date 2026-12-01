@@ -32,3 +32,19 @@ import datos from '../../../datos/ejemplo-series.json';
 />
 
 [ESCRIBE AQUÍ: el texto que sigue después del gráfico.]
+
+{/*
+  Ejemplo de colores a mano y de `resaltar`:
+  - `colores` elige el ingrediente de cada serie (solo de la despensa, ver
+    src/components/graficos/paleta.ts).
+  - `resaltar` deja en color solo esas series; las demás quedan en gris.
+*/}
+<GraficoLineas
+  client:visible
+  datos={datos}
+  colores={{ 'Serie B': 'achiote' }}
+  resaltar={['Serie B']}
+  titulo="[ESCRIBE AQUÍ: título del gráfico que diga la conclusión]"
+  subtitulo="Datos de ejemplo, inventados para probar el modo resaltar · unidades"
+  fuente="datos de ejemplo"
+/>

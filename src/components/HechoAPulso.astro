@@ -30,7 +30,7 @@ const chispas = Array.from({ length: 8 }, (_, i) => {
   return {
     dx: (Math.cos(angulo) * distancia).toFixed(1),
     dy: (Math.sin(angulo) * distancia).toFixed(1),
-    color: i % 2 === 0 ? 'var(--aji)' : 'var(--achiote)',
+    color: i % 2 === 0 ? 'var(--pulso-chispa-1, var(--achiote))' : 'var(--pulso-chispa-2, var(--choclo))',
   };
 });
 ---
@@ -51,6 +51,11 @@ const chispas = Array.from({ length: 8 }, (_, i) => {
 </span>
 
 <style>
+  /*
+    Colores: el componente toma sus colores de variables --pulso-* que define
+    quien lo contiene (la cabecera verde, en BaseLayout). El segundo valor de
+    cada var(…) es el de respaldo, por si algún día se usa sobre el fondo crema.
+  */
   .pulso {
     position: relative;
     display: inline-flex;
@@ -70,7 +75,7 @@ const chispas = Array.from({ length: 8 }, (_, i) => {
     white-space: nowrap;
     font-family: var(--fuente-titulos);
     font-style: italic;
-    color: var(--tinta);
+    color: var(--pulso-texto, var(--tinta));
     opacity: 0;
     transform: translate(-4px, -50%);
     animation: texto-ciclo 7.5s ease-out infinite;
@@ -88,15 +93,15 @@ const chispas = Array.from({ length: 8 }, (_, i) => {
   }
 
   .latido {
-    stroke: var(--tinta-suave);
+    stroke: var(--pulso-linea, var(--tinta-suave));
     stroke-dashoffset: 1;
     animation: latido-ciclo 7.5s linear infinite;
   }
 
-  /* El corazón es el único "acento puntual" en ají, como manda la marca. */
+  /* El corazón: choclo sobre el verde de la cabecera (se ve bien y destaca). */
   .corazon path {
-    stroke: var(--aji);
-    fill: var(--aji);
+    stroke: var(--pulso-corazon, var(--achiote));
+    fill: var(--pulso-corazon, var(--achiote));
     fill-opacity: 0;
     stroke-dashoffset: 1;
     animation: corazon-trazo 7.5s linear infinite;

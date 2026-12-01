@@ -41,7 +41,9 @@ const anio = new Date().getFullYear();
     <meta name="description" content={descripcion} />
     <meta property="og:title" content={tituloCompleto} />
     <meta property="og:description" content={descripcion} />
-    <meta name="theme-color" content="#FBF6EC" />
+    <!-- Color de la barra del navegador en el celular (= cilantro). Aquí no se
+         pueden usar variables CSS, por eso va el hex. -->
+    <meta name="theme-color" content="#285C43" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <Font cssVariable="--font-fraunces" preload />
     <Font cssVariable="--font-inter" preload />
@@ -50,47 +52,111 @@ const anio = new Date().getFullYear();
   <body>
     <a class="solo-lectores saltar" href="#contenido">{t('nav.saltar')}</a>
 
-    <header class="cabecera contenedor">
-      <div class="marca">
-        <a class="marca-nombre" href={getRelativeLocaleUrl(idioma, '')}>{t('sitio.nombre')}</a>
-        <span class="marca-firma">
-          {/* El corazón lleva a la nota sobre el principio "Hecho a pulso". */}
-          <a class="marca-pulso" href={getRelativeLocaleUrl(idioma, 'sobre-mi') + '#hecho-a-pulso'}>
-            <HechoAPulso />
-          </a>
-        </span>
+    <!-- La franja verde ocupa todo el ancho; el contenido va dentro de .contenedor -->
+    <header class="cabecera">
+      <div class="contenedor cabecera-interior">
+        <div class="marca">
+          <a class="marca-nombre" href={getRelativeLocaleUrl(idioma, '')}>{t('sitio.nombre')}</a>
+          <span class="marca-firma">
+            {/* El corazón lleva a la nota sobre el principio "Hecho a pulso". */}
+            <a class="marca-pulso" href={getRelativeLocaleUrl(idioma, 'sobre-mi') + '#hecho-a-pulso'}>
+              <HechoAPulso />
+            </a>
+          </span>
+        </div>
+        <nav aria-label="Principal">
+          <ul>
+            {
+              enlaces.map(({ href, texto }) => {
+                const actual = (href.replace(/\/$/, '') || '/') === rutaActual;
+                return (
+                  <li>
+                    <a href={href} aria-current={actual ? 'page' : undefined}>
+                      {texto}
+                    </a>
+                  </li>
+                );
+              })
+            }
+          </ul>
+        </nav>
       </div>
-      <nav aria-label="Principal">
-        <ul>
-          {
-            enlaces.map(({ href, texto }) => {
-              const actual = (href.replace(/\/$/, '') || '/') === rutaActual;
-              return (
-                <li>
-                  <a href={href} aria-current={actual ? 'page' : undefined}>
-                    {texto}
-                  </a>
-                </li>
-              );
-            })
-          }
-        </ul>
-      </nav>
     </header>
 
     <main id="contenido">
       <slot />
     </main>
 
-    <footer class="pie contenedor">
-      <div>
-        <p class="pie-nombre">{t('sitio.nombre')}</p>
-        <p class="pie-lema">{t('sitio.lema')}</p>
-      </div>
-      <div class="pie-derecha">
-        <p class="pie-copy">© {anio} rodric-ds-dev</p>
+    <footer class="pie">
+      <div class="contenedor pie-interior">
+        <div>
+          <p class="pie-nombre">{t('sitio.nombre')}</p>
+          <p class="pie-lema">{t('sitio.lema')}</p>
+        </div>
+        <div class="pie-derecha">
+          <p class="pie-copy">© {anio} rodric-ds-dev</p>
+        </div>
       </div>
     </footer>
+
+    <script>
+      /*
+        Cabecera que se esconde al bajar y reaparece al subir.
+        Astro empaqueta este script y lo carga una sola vez por página.
+      */
+      const cabecera = document.querySelector<HTMLElement>('.cabecera');
+
+      if (cabecera) {
+        const UMBRAL = 8; // px: ignora movimientos mínimos (temblores del dedo)
+        let ultimaY = window.scrollY;
+        let pendiente = false;
+
+        // 1. Guarda la altura de la cabecera en --alto-cabecera (la usa el
+        //    scroll-padding de global.css). ResizeObserver la vuelve a medir
+        //    si cambia, por ejemplo al girar el celular.
+        new ResizeObserver(() => {
+          document.documentElement.style.setProperty('--alto-cabecera', `${cabecera.offsetHeight}px`);
+        }).observe(cabecera);
+
+        // 2. Decide si mostrarla u ocultarla según la dirección del scroll.
+        function actualizar() {
+          pendiente = false;
+          const y = window.scrollY;
+          const diferencia = y - ultimaY;
+
+          if (y <= cabecera!.offsetHeight) {
+            // Cerca del inicio de la página: siempre visible.
+            cabecera!.classList.remove('cabecera--oculta');
+          } else if (diferencia > UMBRAL) {
+            // Bajando: se esconde (salvo que tenga el foco del teclado).
+            if (!cabecera!.contains(document.activeElement)) {
+              cabecera!.classList.add('cabecera--oculta');
+            }
+          } else if (diferencia < -UMBRAL) {
+            // Subiendo: reaparece.
+            cabecera!.classList.remove('cabecera--oculta');
+          }
+
+          if (Math.abs(diferencia) > UMBRAL) ultimaY = y;
+        }
+
+        // 3. El evento "scroll" se dispara muchísimas veces por segundo;
+        //    requestAnimationFrame agrupa el trabajo en una vez por fotograma.
+        window.addEventListener(
+          'scroll',
+          () => {
+            if (!pendiente) {
+              pendiente = true;
+              requestAnimationFrame(actualizar);
+            }
+          },
+          { passive: true },
+        );
+
+        // 4. Si alguien navega con Tab y llega a la cabecera, se muestra.
+        cabecera.addEventListener('focusin', () => cabecera.classList.remove('cabecera--oculta'));
+      }
+    </script>
   </body>
 </html>
 
@@ -103,19 +169,51 @@ const anio = new Date().getFullYear();
     height: auto;
     clip: auto;
     padding: 0.5rem 1rem;
-    background: var(--tinta);
-    color: var(--crema);
-    z-index: 10;
+    background: var(--color-texto);
+    color: var(--color-fondo);
+    z-index: 30;
   }
 
+  /* Franja verde de ancho completo. Todo lo de dentro va en color claro. */
+  .cabecera,
+  .pie {
+    background: var(--color-cabecera);
+    color: var(--color-sobre-cabecera);
+    /* Los enlaces y el foco dentro de la franja usan colores claros */
+    --color-texto: var(--color-sobre-cabecera);
+    --color-acento: var(--choclo);
+    --color-foco: var(--choclo);
+    /* Colores del componente "Hecho a pulso" sobre el verde (ver HechoAPulso.astro) */
+    --pulso-linea: var(--crema-suave);
+    --pulso-corazon: var(--choclo);
+    --pulso-chispa-1: var(--choclo);
+    --pulso-chispa-2: var(--crema);
+    --pulso-texto: var(--crema);
+  }
+
+  /*
+    Cabecera fija: "sticky" la deja pegada arriba al hacer scroll. El script
+    de abajo le pone la clase .cabecera--oculta al bajar (se desliza hacia
+    arriba y desaparece) y se la quita al subir.
+  */
   .cabecera {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    transition: transform 0.25s ease;
+  }
+
+  .cabecera--oculta {
+    transform: translateY(-100%);
+  }
+
+  .cabecera-interior {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
     justify-content: space-between;
     gap: 0.75rem 2rem;
     padding-block: 1.5rem;
-    border-bottom: 1px solid var(--linea);
   }
 
   .marca {
@@ -138,7 +236,7 @@ const anio = new Date().getFullYear();
     align-items: center;
     gap: 0.45rem;
     font-size: 0.85rem;
-    color: var(--tinta-suave);
+    color: var(--crema-suave);
   }
 
   .marca-pulso {
@@ -165,7 +263,7 @@ const anio = new Date().getFullYear();
 
   nav a:hover,
   nav a[aria-current='page'] {
-    text-decoration-color: var(--achiote);
+    text-decoration-color: var(--color-acento);
   }
 
   main {
@@ -173,14 +271,16 @@ const anio = new Date().getFullYear();
   }
 
   .pie {
+    margin-top: 5rem;
+    font-size: 0.9rem;
+  }
+
+  .pie-interior {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     gap: 1.5rem;
-    margin-top: 5rem;
     padding-block: 2.5rem;
-    border-top: 1px solid var(--linea);
-    font-size: 0.9rem;
   }
 
   .pie p {
@@ -195,7 +295,7 @@ const anio = new Date().getFullYear();
 
   .pie-lema,
   .pie-copy {
-    color: var(--tinta-suave);
+    color: var(--crema-suave);
   }
 
 </style>

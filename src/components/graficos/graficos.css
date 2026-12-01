@@ -37,7 +37,7 @@
 }
 
 .grafico-lienzo svg:focus-visible {
-  outline: 3px solid var(--cebolla);
+  outline: 3px solid var(--color-foco);
   outline-offset: 4px;
 }
 
@@ -64,9 +64,14 @@
   stroke-linejoin: round;
 }
 
+/* Series de contexto (no resaltadas): grises y más finas */
+.grafico-linea--contexto {
+  stroke-width: 1.5;
+}
+
 /* Anillo color crema alrededor de los puntos, para separarlos de las líneas */
 .grafico-punto {
-  stroke: var(--crema);
+  stroke: var(--color-fondo);
   stroke-width: 2;
 }
 
@@ -75,6 +80,11 @@
   fill: var(--tinta);
   font-size: 13px;
   font-weight: 600;
+}
+
+.grafico-etiqueta--contexto {
+  fill: var(--tinta-suave);
+  font-weight: 500;
 }
 
 .grafico-guia {
@@ -91,8 +101,8 @@
   padding: 0.5rem 0.7rem;
   border: 1px solid var(--linea);
   border-radius: 6px;
-  background: var(--crema);
-  box-shadow: 0 2px 10px rgb(43 36 32 / 0.1);
+  background: var(--color-tarjeta);
+  box-shadow: 0 2px 10px rgb(38 51 46 / 0.1);
   font-size: 0.82rem;
   line-height: 1.4;
 }

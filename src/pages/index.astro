@@ -69,20 +69,32 @@ const articulos = await obtenerArticulos(idioma);
     color: var(--tinta-suave);
   }
 
+  /* Lista de tarjetas, una debajo de otra con aire entre ellas */
   .lista-articulos {
-    margin: 0;
+    display: grid;
+    gap: 1.25rem;
+    margin: 1rem 0 0;
     padding: 0;
     list-style: none;
   }
 
-  .lista-articulos li {
-    border-top: 1px solid var(--linea);
-  }
-
+  /* Cada artículo es una tarjeta clara que "flota" sobre el fondo crema */
   .tarjeta {
     display: block;
-    padding: 1.5rem 0;
+    padding: 1.5rem 1.75rem;
+    border: 1px solid var(--linea);
+    border-radius: 12px;
+    background: var(--color-tarjeta);
+    box-shadow: 0 1px 3px rgb(38 51 46 / 0.06);
     text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  /* Al pasar el ratón (o llegar con el teclado) sube un poco y la sombra crece */
+  .tarjeta:hover,
+  .tarjeta:focus-visible {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgb(38 51 46 / 0.1);
   }
 
   .tarjeta time {
@@ -100,8 +112,9 @@ const articulos = await obtenerArticulos(idioma);
     transition: text-decoration-color 0.15s;
   }
 
-  .tarjeta:hover h3 {
-    text-decoration-color: var(--achiote);
+  .tarjeta:hover h3,
+  .tarjeta:focus-visible h3 {
+    text-decoration-color: var(--color-acento);
   }
 
   .tarjeta p {
@@ -112,12 +125,13 @@ const articulos = await obtenerArticulos(idioma);
   .borrador {
     margin-left: 0.5rem;
     padding: 0.1rem 0.45rem;
-    border: 1px dashed var(--aji);
+    border: 1px dashed var(--color-acento);
     border-radius: 4px;
     font-family: var(--fuente-texto);
     font-size: 0.75rem;
     font-weight: 600;
-    color: var(--aji);
+    /* Texto pequeño: en tinta suave, porque el achiote no se leería bien */
+    color: var(--tinta-suave);
     vertical-align: middle;
   }
 </style>

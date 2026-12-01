@@ -60,19 +60,25 @@ los textos los escribe Rodrigo; la IA ayuda con el código.
 
 ### Colores
 
-| Nombre          | Hex       | Uso                                                 |
-| --------------- | --------- | --------------------------------------------------- |
-| Crema de queso  | `#FBF6EC` | Fondo                                               |
-| Achiote         | `#E89B2E` | Marca, enlaces; **serie 1** en gráficos             |
-| Aguacate        | `#5B7F3A` | Botones; **serie 2**                                |
-| Cebolla morada  | `#7A3E6B` | **Serie 3**                                         |
-| Ají             | `#C8372D` | SOLO acento puntual. **Nunca** como serie de gráfico |
-| Tinta           | `#2B2420` | Texto, ejes                                         |
+| Nombre          | Hex       | Variable         | Uso                                         |
+| --------------- | --------- | ---------------- | ------------------------------------------- |
+| Cilantro        | `#285C43` | `--cilantro`     | Fondo de cabecera y pie                     |
+| Crema de queso  | `#F8EEDB` | `--crema`        | Fondo general                               |
+| Queso fresco    | `#FFFCF5` | `--queso-fresco` | Tarjetas (solo en la portada)               |
+| Choclo          | `#E9B949` | `--choclo`       | Botones y detalles                          |
+| Achiote         | `#C46A35` | `--achiote`      | Acentos y frases destacadas                 |
+| Aguacate        | `#78964B` | `--aguacate`     | Color principal de la visualización de datos |
+| Cebolla morada  | `#7A3E6B` | `--cebolla`      | Solo como color de reserva en gráficos      |
+| Tinta           | `#26332E` | `--tinta`        | Texto, ejes                                 |
 
-- **Orden fijo de las series en gráficos:** achiote → aguacate → cebolla morada.
-- **El achiote tiene poco contraste sobre crema:** no lo uses para texto (cuerpo,
-  etiquetas pequeñas, enlaces sin subrayado ni otro refuerzo). En gráficos con
-  líneas finas, acompáñalo siempre de etiquetas directas.
+- **Dos capas de variables** en `src/styles/global.css`: los ingredientes de arriba y
+  los **roles** (`--color-fondo`, `--color-cabecera`, `--color-boton`,
+  `--color-acento`, `--color-tarjeta`…). Los componentes usan los roles.
+- **Choclo:** contraste muy bajo sobre crema (1,6:1). Solo como relleno (botones,
+  detalles), nunca como texto ni línea fina. Sobre choclo, el texto va en tinta.
+- **Achiote como texto:** solo en tamaño grande (≥ 24 px, o ≥ 19 px en negrita); en
+  texto normal y etiquetas pequeñas, no. Sí sirve para subrayados y bordes.
+- **Sobre cilantro** (cabecera y pie) el texto va en crema y los acentos en choclo.
 - Usa siempre las variables CSS del proyecto en lugar de escribir los hex a mano.
 
 ### Tipografías (Google Fonts)
@@ -88,15 +94,25 @@ los textos los escribe Rodrigo; la IA ayuda con el código.
 - El título del gráfico dice la conclusión, no solo describe las variables. (El
   texto lo escribe Rodrigo: usa `[ESCRIBE AQUÍ: título-conclusión]`.)
 - Al pie de cada gráfico: la fuente de los datos + "Locro de Datos".
-- Colores de las series en el orden fijo de arriba; el ají queda fuera.
+- **Despensa de colores** (`src/components/graficos/paleta.ts`): aguacate, achiote,
+  cilantro, cebolla morada y choclo. Cada gráfico elige el color de cada serie
+  **por nombre** con la prop `colores` (p. ej. `{ Quito: 'aguacate' }`), solo entre
+  esos ingredientes; nunca hex sueltos. Conviene que una misma serie tenga el
+  mismo color en todos los gráficos de un artículo.
+- Sin `colores`, el orden por defecto es aguacate → achiote → cilantro → cebolla.
+- Con `resaltar={['…']}` solo esas series van en color; el resto queda en
+  `--gris-contexto`, más fino.
+- **Choclo** solo en rellenos amplios (barras, áreas), nunca en líneas.
+- Como el contraste de los colores de datos es moderado, acompáñalos siempre de
+  etiquetas directas.
 
 ### Elemento "Hecho a pulso"
 
 Componente `src/components/HechoAPulso.astro`, solo en la cabecera (debajo del
 título; no va en el pie). Ciclo de 7,5 s en bucle: se dibuja un latido
-(electrocardiograma) en tinta suave, la línea traza un corazón en ají que late
-dos veces, desaparece en un "¡puf!" de chispas (ají y achiote) y en su lugar
-aparece la frase **"Made with a heartbeat"** (Fraunces cursiva), que luego se
-desvanece. Enlaza a la nota del principio en "Sobre mí" (`#hecho-a-pulso`).
+(electrocardiograma) en crema suave, la línea traza un corazón en choclo que late
+dos veces, desaparece en un "¡puf!" de chispas (choclo y crema) y en su lugar
+aparece la frase **"Made with a heartbeat"** (Fraunces cursiva, en crema), que
+luego se desvanece. Los colores los define la cabecera con variables `--pulso-*`. Enlaza a la nota del principio en "Sobre mí" (`#hecho-a-pulso`).
 Con "reducir movimiento" se muestra quieto. El nombre del principio sigue siendo
 "Hecho a pulso"; la frase visible está en `src/i18n/ui.ts` (`marca.hechoAPulso`).

@@ -7,7 +7,9 @@
   - React DIBUJA: cada línea, eje y etiqueta es un elemento SVG en el JSX.
 
   Reglas de marca aplicadas:
-  - Series en orden fijo: achiote → aguacate → cebolla morada (máximo 3).
+  - Colores de la "despensa" (ver paleta.ts): se eligen por nombre de serie
+    con `colores`, o se asignan en orden aguacate → achiote → cilantro → cebolla.
+  - Con `resaltar`, solo esas series van en color y el resto queda en gris.
   - Etiquetas directas al final de cada línea, en lugar de leyenda apartada.
   - Cuadrícula muy suave; ejes y textos en tinta.
   - Título (la conclusión) arriba y "Fuente · Locro de Datos" al pie.
@@ -17,6 +19,7 @@ import { useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from
 import { extent, line, max, scaleLinear, curveMonotoneX } from 'd3';
 import { usarTraducciones, type Idioma } from '../../i18n/ui';
 import { useAncho } from './useAncho';
+import { asignarColores, type ColoresPorSerie } from './paleta';
 import './graficos.css';
 
 /** Una fila de datos: el valor de una serie en un punto del eje x (p. ej. un año). */
@@ -38,12 +41,13 @@ interface Props {
   formatoY?: (valor: number) => string;
   /** Orden de las series. Si no se indica, el orden en que aparecen en los datos. */
   series?: string[];
+  /** Color de cada serie, elegido de la despensa. P. ej. { Quito: 'aguacate' }. */
+  colores?: ColoresPorSerie;
+  /** Series que van en color; las demás quedan en gris de contexto. */
+  resaltar?: string[];
   alto?: number;
   idioma?: Idioma;
 }
-
-// Orden fijo de colores de serie (variables CSS definidas en global.css).
-const COLORES = ['var(--serie-1)', 'var(--serie-2)', 'var(--serie-3)'];
 
 const MARGEN = { arriba: 12, derecha: 110, abajo: 30, izquierda: 44 };
 const SEPARACION_ETIQUETAS = 16; // px mínimos entre etiquetas directas
@@ -57,6 +61,8 @@ export default function GraficoLineas({
   fuente,
   formatoY = (v) => formatoNumero.format(v),
   series: ordenSeries,
+  colores,
+  resaltar,
   alto = 360,
   idioma = 'es',
 }: Props) {
@@ -67,14 +73,14 @@ export default function GraficoLineas({
 
   // ── Preparar los datos ──────────────────────────────────────────────
   const nombresSeries = ordenSeries ?? [...new Set(datos.map((d) => d.serie))];
-  if (nombresSeries.length > COLORES.length) {
-    console.warn(`GraficoLineas: máximo ${COLORES.length} series (la marca usa 3 colores).`);
-  }
-  const porSerie = nombresSeries.slice(0, COLORES.length).map((nombre, i) => ({
+  const estilos = asignarColores(nombresSeries, colores, resaltar);
+  const porSerie = nombresSeries.map((nombre) => ({
     nombre,
-    color: COLORES[i],
+    ...estilos.get(nombre)!,
     puntos: datos.filter((d) => d.serie === nombre).sort((a, b) => a.x - b.x),
   }));
+  // Para dibujar: primero las grises, así las destacadas quedan encima.
+  const ordenDibujo = [...porSerie].sort((a, b) => Number(a.destacada) - Number(b.destacada));
   const valoresX = [...new Set(datos.map((d) => d.x))].sort((a, b) => a - b);
 
   // ── Escalas (D3): convierten valores de datos en píxeles ────────────
@@ -199,11 +205,11 @@ export default function GraficoLineas({
             ))}
 
             {/* Líneas de datos */}
-            {porSerie.map((s) => (
+            {ordenDibujo.map((s) => (
               <path
                 key={s.nombre}
                 d={generadorLinea(s.puntos) ?? undefined}
-                className="grafico-linea"
+                className={s.destacada ? 'grafico-linea' : 'grafico-linea grafico-linea--contexto'}
                 style={{ stroke: s.color }}
               />
             ))}
@@ -218,7 +224,12 @@ export default function GraficoLineas({
                   className="grafico-punto"
                   style={{ fill: s.color }}
                 />
-                <text x={anchoGrafico + 10} y={s.yEtiqueta} dy="0.32em" className="grafico-etiqueta">
+                <text
+                  x={anchoGrafico + 10}
+                  y={s.yEtiqueta}
+                  dy="0.32em"
+                  className={s.destacada ? 'grafico-etiqueta' : 'grafico-etiqueta grafico-etiqueta--contexto'}
+                >
                   {s.nombre}
                 </text>
               </g>
