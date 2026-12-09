@@ -1,9 +1,14 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import fotoRodrigo from '../assets/rodrigo.jpg';
 ---
 <BaseLayout titulo="Sobre mí" descripcion="Rodrigo Crespo, científico de datos en Ecuador. Cuento historias con datos y gráficos interactivos sobre fútbol, música, comida y más.">
   <article class="contenedor columna-texto sobre-mi">
-    <h1>Sobre mí</h1>
+    <header class="cabecera-sobre-mi">
+      <h1>Sobre mí</h1>
+      <Image src={fotoRodrigo} alt="Rodrigo Crespo" width={160} height={160} class="foto-perfil" loading="eager" />
+    </header>
 
     <p class="entradilla">Soy Rodrigo Crespo, científico de datos en Ecuador. Me gusta hacerle preguntas a los datos y contar lo que responden de forma que cualquiera lo entienda.</p>
 
@@ -25,6 +30,34 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 <style>
   .sobre-mi {
     padding-top: 3rem;
+  }
+
+  .cabecera-sobre-mi {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .cabecera-sobre-mi h1 {
+    margin: 0;
+  }
+
+  .foto-perfil {
+    flex-shrink: 0;
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--color-acento);
+  }
+
+  @media (max-width: 480px) {
+    .foto-perfil {
+      width: 96px;
+      height: 96px;
+    }
   }
 
   .entradilla {

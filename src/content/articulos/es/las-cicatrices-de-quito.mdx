@@ -14,8 +14,7 @@ borrador: false
 ---
 
 {/* Así se importan componentes y datos dentro de un artículo MDX. */}
-import GraficoLineas from '../../../components/graficos/GraficoLineas.tsx';
-import datosEjemplo from '../../../datos/ejemplo-series.json';
+import RecuadroMetodo from '../../../components/RecuadroMetodo.astro';
 import ComparadorAntesDespues from '../../../components/graficos/ComparadorAntesDespues.tsx';
 import PanelesIndice from '../../../components/graficos/PanelesIndice.tsx';
 import auquiAntes from '../../../datos/cicatrices-quito/auqui2024/antes.jpg';
@@ -169,3 +168,31 @@ ya empiezan a confundirse con el paisaje.
 Pero el satélite no olvida. Seguirá pasando cada pocos días a 786 kilómetros de altura, sin sentir el fuego ni oír las sirenas. 
 Y la próxima vez que un cerro arda, no tendremos que esperar a que se disipe el humo para saber cuánto perdimos.
 
+{/*
+  Recuadro de método: aparece cerrado al final; se abre con un clic.
+  Temas sugeridos, uno por subtítulo. Borra los que no necesites.
+
+<RecuadroMetodo>
+
+### Datos
+
+[ESCRIBE AQUÍ: qué imágenes usaste (Sentinel-2, bandas infrarrojas), qué fechas antes y después para cada cerro y por qué esas (sin nubes ni humo)]
+
+### Método
+
+[ESCRIBE AQUÍ: cómo se calcula el NBR y el dNBR, el umbral dNBR > 0,15, el filtro con focos de calor de NASA FIRMS a menos de 1 km y cómo pasas de píxeles a hectáreas]
+
+### Comparación con cifras oficiales
+
+[ESCRIBE AQUÍ: por qué la medición desde el satélite y la del suelo pueden diferir (211 vs 193 ha en el Auqui; 557 vs más de 525 en el Casitagua)]
+
+### Limitaciones
+
+[ESCRIBE AQUÍ: limitaciones: nubes y humo, tamaño del píxel, rebrote de la vegetación, quemas leves bajo el umbral]
+
+### Fuentes y créditos
+
+[ESCRIBE AQUÍ: fuentes y créditos (Copernicus/ESA, NASA FIRMS, © OpenStreetMap, foto de portada) y enlace al código del análisis si será público]
+
+</RecuadroMetodo>
+*/}

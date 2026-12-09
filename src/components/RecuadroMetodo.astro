@@ -1,0 +1,99 @@
+---
+/*
+  Recuadro de método ("detrás de la cocina") para el final de un artículo.
+
+  Es un <details>: aparece cerrado y se abre al hacer clic en el título, sin
+  JavaScript. Todo lo que pongas entre <RecuadroMetodo> y </RecuadroMetodo>
+  en el MDX (subtítulos ###, párrafos, listas, enlaces) va dentro.
+
+  Uso en un MDX:
+    import RecuadroMetodo from '../../../components/RecuadroMetodo.astro';
+    <RecuadroMetodo>
+      ### Los datos
+      Texto…
+    </RecuadroMetodo>
+
+  `abierto` lo muestra desplegado desde el principio.
+  El título sale de src/i18n/ui.ts (clave `articulo.metodo`).
+*/
+import { idiomaDesdeUrl, usarTraducciones } from '../i18n/ui';
+
+interface Props {
+  abierto?: boolean;
+}
+
+const { abierto = false } = Astro.props;
+const t = usarTraducciones(idiomaDesdeUrl(Astro.url));
+---
+
+<details class="recuadro-metodo" open={abierto}>
+  <summary>{t('articulo.metodo')}</summary>
+  <div class="contenido">
+    <slot />
+  </div>
+</details>
+
+<style>
+  .recuadro-metodo {
+    margin-block: 3rem 1rem;
+    background: var(--crema-honda);
+    border-left: 4px solid var(--color-acento);
+    border-radius: 0 0.5rem 0.5rem 0;
+    font-size: 0.95rem;
+  }
+
+  summary {
+    cursor: pointer;
+    padding: 1rem 1.25rem;
+    font-family: var(--fuente-titulos);
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--color-texto);
+    list-style: none; /* quitamos el triángulo por defecto… */
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  /* …y ponemos uno propio que gira al abrir. */
+  summary::before {
+    content: '';
+    flex: none;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-right: 2px solid var(--color-acento);
+    border-bottom: 2px solid var(--color-acento);
+    transform: rotate(-45deg);
+    transition: transform 0.2s ease;
+  }
+  .recuadro-metodo[open] summary::before {
+    transform: rotate(45deg);
+  }
+  summary:focus-visible {
+    outline: 2px solid var(--color-foco);
+    outline-offset: 2px;
+  }
+
+  .contenido {
+    padding: 0 1.25rem 1.25rem;
+  }
+  .contenido :global(h3) {
+    font-size: 1.05rem;
+    margin-block: 1.25rem 0.4rem;
+  }
+  .contenido :global(h3:first-child) {
+    margin-top: 0;
+  }
+  .contenido :global(p),
+  .contenido :global(li) {
+    line-height: 1.55;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    summary::before {
+      transition: none;
+    }
+  }
+</style>
