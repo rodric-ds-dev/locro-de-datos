@@ -27,6 +27,9 @@ export const ui = {
     'grafico.fuente': 'Fuente',
     'grafico.verDatos': 'Ver los datos',
     'grafico.ayudaTeclado': 'Usa las flechas izquierda y derecha para recorrer los datos.',
+    'comparador.antes': 'Antes',
+    'comparador.despues': 'Después',
+    'comparador.ayuda': 'Arrastra para comparar antes y después',
   },
   en: {
     'sitio.nombre': 'Locro de Datos',
@@ -44,6 +47,9 @@ export const ui = {
     'grafico.fuente': 'Source',
     'grafico.verDatos': 'See the data',
     'grafico.ayudaTeclado': 'Use the left and right arrow keys to move through the data.',
+    'comparador.antes': 'Before',
+    'comparador.despues': 'After',
+    'comparador.ayuda': 'Drag to compare before and after',
   },
 } as const;
 
@@ -70,4 +76,15 @@ export function formatearFecha(fecha: Date, idioma: Idioma): string {
     year: 'numeric',
     timeZone: 'UTC',
   });
+}
+
+/** Fecha corta, sin año, para etiquetas de gráficos: "12 sep" / "Sep 12". */
+export function formatearFechaCorta(fecha: Date, idioma: Idioma): string {
+  const dia = fecha.getUTCDate();
+  // Mes abreviado a 3 letras y sin punto ("sept." → "sep").
+  const mes = fecha
+    .toLocaleDateString(idioma === 'es' ? 'es-EC' : 'en-US', { month: 'short', timeZone: 'UTC' })
+    .replace('.', '')
+    .slice(0, 3);
+  return idioma === 'es' ? `${dia} ${mes}` : `${mes} ${dia}`;
 }

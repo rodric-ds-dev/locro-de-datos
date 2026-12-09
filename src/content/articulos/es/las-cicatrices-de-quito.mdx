@@ -7,7 +7,7 @@ fecha: 2026-12-09
 etiquetas: ["incendios", "Quito"]
 # Foto de portada: reemplaza este archivo por tu foto, con el mismo nombre.
 portada: ./portadas/las-cicatrices-de-quito.jpg
-portadaAlt: "[ESCRIBE AQUÍ: qué se ve en la foto, para quien no puede verla]"
+portadaAlt: "Bombero contemplando el incendio."
 portadaCredito: "Santiago Bravo †"
 # Mientras sea `true`, solo se ve con `npm run dev`; no se publica.
 borrador: false
@@ -16,12 +16,109 @@ borrador: false
 {/* Así se importan componentes y datos dentro de un artículo MDX. */}
 import GraficoLineas from '../../../components/graficos/GraficoLineas.tsx';
 import datosEjemplo from '../../../datos/ejemplo-series.json';
+import ComparadorAntesDespues from '../../../components/graficos/ComparadorAntesDespues.tsx';
+import PanelesIndice from '../../../components/graficos/PanelesIndice.tsx';
+import auquiAntes from '../../../datos/cicatrices-quito/auqui2024/antes.jpg';
+import auquiDespues from '../../../datos/cicatrices-quito/auqui2024/despues.jpg';
+import auquiMeta from '../../../datos/cicatrices-quito/auqui2024/meta.json';
+import auquiCicatriz from '../../../datos/cicatrices-quito/auqui2024/cicatriz.geo.json';
+import auquiLugares from '../../../datos/cicatrices-quito/auqui2024/lugares.json';
+import auquiNbrAntes from '../../../datos/cicatrices-quito/auqui2024/nbr/antes.jpg';
+import auquiNbrDespues from '../../../datos/cicatrices-quito/auqui2024/nbr/despues.jpg';
+import auquiNbrMeta from '../../../datos/cicatrices-quito/auqui2024/nbr/meta.json';
+import auquiDnbr from '../../../datos/cicatrices-quito/auqui2024/nbr/dnbr.jpg';
 
-[ESCRIBE AQUÍ: el párrafo de entrada del artículo.]
+A 786 kilómetros de altura, un satélite europeo pasa sobre Quito cada pocos días. No siente el fuego 
+ni oye las sirenas, pero recuerda exactamente cómo era el cerro antes de arder.
 
-## [ESCRIBE AQUÍ: un subtítulo]
+{/*
+  Comparador antes / después del cerro Auqui (Sentinel-2 en color natural).
+  Las fechas, los límites y la fuente salen de meta.json, exportado desde el
+  análisis; el contorno es la cicatriz medida (dNBR > 0,15 y focos FIRMS a menos de 1 km).
+  `encuadre` recorta lo que se muestra: toda la anchura, pero solo la franja
+  de la cicatriz (latitudes de norte a sur). Cambia esos números para moverlo.
+  `lugares` son las etiquetas de barrios (ubicaciones de OpenStreetMap; por eso
+  la fuente incluye "© OpenStreetMap"). Se editan en lugares.json.
+*/}
+<ComparadorAntesDespues
+  client:visible
+  antes={auquiAntes}
+  despues={auquiDespues}
+  fechaAntes={auquiMeta.antes.fecha}
+  fechaDespues={auquiMeta.despues.fecha}
+  limites={auquiMeta.bounds}
+  encuadre={{ ...auquiMeta.bounds, norte: -0.182, sur: -0.218 }}
+  contorno={auquiCicatriz}
+  lugares={auquiLugares}
+  alt="Comparativo incendio forestal cerro Auqui"
+  titulo="El cerro Auqui, antes y después del fuego"
+  subtitulo="Cinco semanas y un incendio"
+  fuente={`${auquiMeta.fuente}`}
+/>
 
-[ESCRIBE AQUÍ: el texto que presenta el gráfico.]
+La primera imagen es del 12 de septiembre de 2024; la segunda, del 17 de octubre. Entre las dos, 
+el cerro Auqui ardió. Al satélite no le preguntamos cuántos bomberos hicieron falta ni cuántas 
+familias evacuaron, sino algo que solo él puede responder: ¿cuánto del cerro se quemó?. 
+La respuesta está escondida en una luz que no podemos ver.
+
+Nuestros ojos solo captan una franja estrecha de la luz, la del arcoíris: del violeta al rojo. Pero
+más allá del rojo hay otras luces, invisibles para nosotros, y en ellas la vegetación es muy fácil de 
+distinguir. Una planta viva refleja mucha de esa luz invisible. Una planta quemada, casi nada. 
+Basta comparar cuánto brillaba el cerro antes y cuánto brilla después para saber dónde pasó el fuego.
+A esta comparación, los científicos le llaman índice de quemado, o NBR. Para nosotros, 
+es la forma de medir cuánto se quemó el cerro.
+
+{/*
+  Paneles verticales: NBR antes → NBR después → dNBR (la diferencia), mismo
+  encuadre que el comparador de color natural. Imágenes de
+  src/nbr_antes_despues.py del análisis, con escalas fijas (nbr/meta.json).
+  En los tres, achiote = quemado. El contorno es la cicatriz medida.
+*/}
+<PanelesIndice
+  client:visible
+  paneles={[
+    { imagen: auquiNbrAntes, etiqueta: "NBR antes", fecha: auquiNbrMeta.antes.fecha },
+    {
+      imagen: auquiNbrDespues,
+      etiqueta: "NBR después",
+      fecha: auquiNbrMeta.despues.fecha,
+      leyenda: {
+        min: auquiNbrMeta.escala.min,
+        max: auquiNbrMeta.escala.max,
+        colores: auquiNbrMeta.escala.colores,
+        etiquetaMin: "Sin vegetación viva",
+        etiquetaMax: "Vegetación densa y viva"
+      }
+    },
+    {
+      imagen: auquiDnbr,
+      etiqueta: "dNBR (antes − después)",
+      contorno: true,
+      leyenda: {
+        min: auquiNbrMeta.dnbr.escala.min,
+        max: auquiNbrMeta.dnbr.escala.max,
+        colores: auquiNbrMeta.dnbr.escala.colores,
+        etiquetaMin: "Más verde que antes",
+        etiquetaMax: "Quemado"
+      }
+    }
+  ]}
+  limites={auquiNbrMeta.bounds}
+  encuadre={{ ...auquiNbrMeta.bounds, norte: -0.182, sur: -0.218 }}
+  contorno={auquiCicatriz}
+  lugares={auquiLugares}
+  alt="Comparativo del índice de quemado NBR del cerro Auqui."
+  titulo="El fuego le quitó al Auqui unas 211 hectáreas de vegetación"
+  subtitulo="Índice de quemado (NBR) antes y después del incendio"
+  fuente={`${auquiNbrMeta.fuente}`}
+/>
+
+Al comparar las dos imágenes, el satélite encontró unas 211 hectáreas que cambiaron de luz. Eso equivale 
+a casi 300 canchas de fútbol, una pegada a la otra, sobre las laderas entre Guápulo y el río Machángara.
+
+La cifra oficial fue de unas [193 hectáreas](https://www.expreso.ec/quito/bomberos-logran-controlar-incendio-afecto-193-hectareas-vegetacion-215200.html). Es una diferencia de menos del 10%, y eso dice algo importante: 
+dos formas muy distintas de medir, una desde el suelo y otra desde el espacio, llegan casi al mismo lugar.
+
 
 {/*
   Gráfico de plantilla con DATOS DE EJEMPLO: cámbialo por tus datos (y borra el

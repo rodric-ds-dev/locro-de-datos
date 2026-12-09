@@ -1,0 +1,63 @@
+{
+  "caso": "auqui2024",
+  "nombre": "Guápulo / cerro Auqui",
+  "bbox": [-78.495, -0.22, -78.43, -0.155],
+  "crs": "EPSG:4326",
+  "resolucion_m": 10,
+  "bandas": "B04,B03,B02",
+  "fuente": "Contiene datos modificados de Copernicus Sentinel 2024",
+  "antes": {
+    "fecha": "2024-09-12",
+    "despejado_fecha_pct": 100.0,
+    "rellenado_con_mediana_pct": 0.0,
+    "sin_dato_final_pct": 0.0,
+    "fechas_ventana": {
+      "2024-08-08": 100.0,
+      "2024-08-18": 100.0,
+      "2024-08-28": 100.0,
+      "2024-09-02": 100.0,
+      "2024-09-07": 90.5,
+      "2024-09-12": 100.0
+    },
+    "ventana": ["2024-08-01", "2024-09-23"],
+    "escenas": [
+      "S2A_MSIL2A_20240808T153631_R068_T17MQV_20240809T000205",
+      "S2A_MSIL2A_20240818T153631_R068_T17MQV_20240818T222744",
+      "S2A_MSIL2A_20240828T153621_R068_T17MQV_20240828T220158",
+      "S2A_MSIL2A_20240907T153631_R068_T17MQV_20240907T223648",
+      "S2B_MSIL2A_20240902T153629_R068_T17MQV_20240902T204032",
+      "S2B_MSIL2A_20240912T153629_R068_T17MQV_20240912T212704"
+    ]
+  },
+  "despues": {
+    "fecha": "2024-10-17",
+    "despejado_fecha_pct": 100.0,
+    "rellenado_con_mediana_pct": 0.0,
+    "sin_dato_final_pct": 0.0,
+    "fechas_ventana": {
+      "2024-10-12": 98.8,
+      "2024-10-17": 100.0
+    },
+    "ventana": ["2024-09-28", "2024-10-20"],
+    "escenas": [
+      "S2A_MSIL2A_20241017T153631_R068_T17MQV_20241017T205049",
+      "S2B_MSIL2A_20241012T153629_R068_T17MQV_20241012T211329"
+    ]
+  },
+  "estiramiento": {
+    "percentiles": [2, 98],
+    "gamma": 0.714,
+    "min": [0.0228, 0.0254, 0.0096],
+    "max": [0.3204, 0.3038, 0.29]
+  },
+  "bounds": {
+    "oeste": -78.49505928853755,
+    "sur": -0.22008623787279913,
+    "este": -78.42993172835071,
+    "norte": -0.1549586776859504
+  },
+  "tamano_px": {
+    "ancho": 725,
+    "alto": 725
+  }
+}
