@@ -1,0 +1,8 @@
+{
+  // Ajustes de VS Code solo para este proyecto.
+  // Prettier entiende mal el MDX moderno (escapa los comentarios {/* */} y
+  // rompe los componentes), así que los .mdx no se formatean al guardar.
+  "[mdx]": {
+    "editor.formatOnSave": false
+  }
+}

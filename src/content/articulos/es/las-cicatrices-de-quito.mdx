@@ -1,0 +1,43 @@
+---
+# Frontmatter: los datos del artículo (los valida src/content.config.ts).
+titulo: "Las cicatrices de Quito"
+descripcion: "Dos incendios, dos cerros y una misma pregunta: ¿cuánto se quemó realmente? Lo medimos desde el espacio."
+# Fecha de publicación (año-mes-día). Cámbiala el día que lo publiques.
+fecha: 2026-12-09
+etiquetas: ["incendios", "Quito"]
+# Foto de portada: reemplaza este archivo por tu foto, con el mismo nombre.
+portada: ./portadas/las-cicatrices-de-quito.jpg
+portadaAlt: "[ESCRIBE AQUÍ: qué se ve en la foto, para quien no puede verla]"
+portadaCredito: "Santiago Bravo †"
+# Mientras sea `true`, solo se ve con `npm run dev`; no se publica.
+borrador: true
+---
+
+{/* Así se importan componentes y datos dentro de un artículo MDX. */}
+import GraficoLineas from '../../../components/graficos/GraficoLineas.tsx';
+import datosEjemplo from '../../../datos/ejemplo-series.json';
+
+[ESCRIBE AQUÍ: el párrafo de entrada del artículo.]
+
+## [ESCRIBE AQUÍ: un subtítulo]
+
+[ESCRIBE AQUÍ: el texto que presenta el gráfico.]
+
+{/*
+  Gráfico de plantilla con DATOS DE EJEMPLO: cámbialo por tus datos (y borra el
+  import de `datosEjemplo` de arriba) o elimínalo antes de publicar.
+  - `client:visible`: el gráfico es una "isla" interactiva; su JavaScript solo se
+    carga cuando el lector llega hasta él.
+  - `colores`: el ingrediente de cada serie, p. ej. {{ 'Serie A': 'achiote' }}
+    (solo de la despensa, ver src/components/graficos/paleta.ts).
+  - `resaltar`: deja en color solo esas series; las demás quedan en gris.
+*/}
+<GraficoLineas
+  client:visible
+  datos={datosEjemplo}
+  titulo="[ESCRIBE AQUÍ: título del gráfico que diga la conclusión]"
+  subtitulo="Datos de ejemplo, inventados para probar el gráfico · unidades"
+  fuente="datos de ejemplo"
+/>
+
+[ESCRIBE AQUÍ: el texto que sigue después del gráfico.]

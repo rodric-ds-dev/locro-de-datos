@@ -1,0 +1,2 @@
+# Prettier no entiende bien el MDX moderno (rompe los comentarios {/* */}).
+*.mdx
