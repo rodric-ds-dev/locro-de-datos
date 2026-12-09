@@ -27,6 +27,10 @@ import auquiNbrAntes from '../../../datos/cicatrices-quito/auqui2024/nbr/antes.j
 import auquiNbrDespues from '../../../datos/cicatrices-quito/auqui2024/nbr/despues.jpg';
 import auquiNbrMeta from '../../../datos/cicatrices-quito/auqui2024/nbr/meta.json';
 import auquiDnbr from '../../../datos/cicatrices-quito/auqui2024/nbr/dnbr.jpg';
+import casitaguaCicatriz from '../../../datos/cicatrices-quito/casitagua2026/cicatriz.geo.json';
+import casitaguaLugares from '../../../datos/cicatrices-quito/casitagua2026/lugares.json';
+import casitaguaNbrMeta from '../../../datos/cicatrices-quito/casitagua2026/nbr/meta.json';
+import casitaguaDnbr from '../../../datos/cicatrices-quito/casitagua2026/nbr/dnbr.jpg';
 
 A 786 kilómetros de altura, un satélite europeo pasa sobre Quito cada pocos días. No siente el fuego 
 ni oye las sirenas, pero recuerda exactamente cómo era el cerro antes de arder.
@@ -120,21 +124,48 @@ La cifra oficial fue de unas [193 hectáreas](https://www.expreso.ec/quito/bombe
 dos formas muy distintas de medir, una desde el suelo y otra desde el espacio, llegan casi al mismo lugar.
 
 
+## Dos años después, una nueva cicatriz.
+### Septiembre de 2026. Cerro Casitagua, sobre Pusuquí.
+
+Mientras el cerro ardía, los números iban detrás del fuego: 100 hectáreas, luego 300, luego más de 525. 
+El satélite, que no tiene prisa, esperó a que se disipara el humo para dar la suya: unas 557, 
+el equivalente a ~780 canchas de fútbol.
+
 {/*
-  Gráfico de plantilla con DATOS DE EJEMPLO: cámbialo por tus datos (y borra el
-  import de `datosEjemplo` de arriba) o elimínalo antes de publicar.
-  - `client:visible`: el gráfico es una "isla" interactiva; su JavaScript solo se
-    carga cuando el lector llega hasta él.
-  - `colores`: el ingrediente de cada serie, p. ej. {{ 'Serie A': 'achiote' }}
-    (solo de la despensa, ver src/components/graficos/paleta.ts).
-  - `resaltar`: deja en color solo esas series; las demás quedan en gris.
+  Solo el dNBR del Casitagua (sin RGB ni NBR antes/después). Misma escala de
+  color fija que el panel dNBR del Auqui (−0,3 a 0,6, en nbr/meta.json), así que
+  los dos se pueden comparar a ojo. Las dos imágenes miden 0,065° de ancho, de
+  modo que en pantalla también tienen la misma escala en metros.
+  Fechas: 13 ago 2026 → 22 oct 2026 (elegidas por nbr_antes_despues.py).
 */}
-<GraficoLineas
+<PanelesIndice
   client:visible
-  datos={datosEjemplo}
-  titulo="[ESCRIBE AQUÍ: título del gráfico que diga la conclusión]"
-  subtitulo="Datos de ejemplo, inventados para probar el gráfico · unidades"
-  fuente="datos de ejemplo"
+  paneles={[
+    {
+      imagen: casitaguaDnbr,
+      etiqueta: "dNBR (antes − después)",
+      contorno: true,
+      leyenda: {
+        min: casitaguaNbrMeta.dnbr.escala.min,
+        max: casitaguaNbrMeta.dnbr.escala.max,
+        colores: casitaguaNbrMeta.dnbr.escala.colores,
+        etiquetaMin: "Más verde que antes",
+        etiquetaMax: "Quemado"
+      }
+    }
+  ]}
+  limites={casitaguaNbrMeta.bounds}
+  contorno={casitaguaCicatriz}
+  lugares={casitaguaLugares}
+  alt="Índice de quemado dNBR del cerro Casitagua."
+  titulo="Una cicatriz 2,6 veces más grande"
+  subtitulo="Cambio en el índice de quemado en el cerro Casitagua"
+  fuente={`${casitaguaNbrMeta.fuente}`}
 />
 
-[ESCRIBE AQUÍ: el texto que sigue después del gráfico.]
+Entre los dos incendios, el fuego se llevó cerca de 770 hectáreas de los cerros de Quito. Dos cicatrices que, desde el suelo, 
+ya empiezan a confundirse con el paisaje.
+
+Pero el satélite no olvida. Seguirá pasando cada pocos días a 786 kilómetros de altura, sin sentir el fuego ni oír las sirenas. 
+Y la próxima vez que un cerro arda, no tendremos que esperar a que se disipe el humo para saber cuánto perdimos.
+

@@ -1,0 +1,75 @@
+{
+  "caso": "casitagua2026",
+  "nombre": "Cerro Casitagua (Pusuquí, Pomasqui)",
+  "bbox": [
+    -78.52,
+    -0.095,
+    -78.455,
+    -0.02
+  ],
+  "crs": "EPSG:4326",
+  "resolucion_m": 10,
+  "indice": "NBR = (B08 - B12) / (B08 + B12)",
+  "fuente": "Contiene datos modificados de Copernicus Sentinel 2026",
+  "escala": {
+    "min": -0.3,
+    "max": 0.5,
+    "colores": [
+      "achiote",
+      "crema",
+      "aguacate"
+    ]
+  },
+  "antes": {
+    "fecha": "2026-08-13",
+    "rellenado_con_mediana_pct": 0.0,
+    "percentiles_nbr": {
+      "2": -0.291,
+      "25": 0.01,
+      "50": 0.093,
+      "75": 0.201,
+      "98": 0.479
+    }
+  },
+  "despues": {
+    "fecha": "2026-10-22",
+    "rellenado_con_mediana_pct": 0.1,
+    "percentiles_nbr": {
+      "2": -0.448,
+      "25": -0.057,
+      "50": 0.063,
+      "75": 0.209,
+      "98": 0.503
+    }
+  },
+  "bounds": {
+    "oeste": -78.5200323392023,
+    "sur": -0.0950413223140496,
+    "este": -78.45499461013296,
+    "norte": -0.01994250808480058
+  },
+  "tamano_px": {
+    "ancho": 724,
+    "alto": 836
+  },
+  "misma_grilla_que_rgb": null,
+  "dnbr": {
+    "escala": {
+      "min": -0.3,
+      "max": 0.6,
+      "colores": [
+        "aguacate",
+        "crema",
+        "achiote"
+      ]
+    },
+    "percentiles": {
+      "1": -0.224,
+      "2": -0.193,
+      "50": 0.014,
+      "98": 0.611,
+      "99": 0.681,
+      "99.9": 0.86
+    }
+  }
+}
