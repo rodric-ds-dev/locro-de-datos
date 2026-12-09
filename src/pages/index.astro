@@ -1,6 +1,7 @@
 ---
 // Portada: presentación breve + listado de artículos (del más nuevo al más antiguo).
 import { getRelativeLocaleUrl } from 'astro:i18n';
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { obtenerArticulos, slugDe } from '../lib/articulos';
 import { formatearFecha, usarTraducciones } from '../i18n/ui';
@@ -27,14 +28,28 @@ const articulos = await obtenerArticulos(idioma);
             {articulos.map((articulo) => (
               <li>
                 <a class="tarjeta" href={getRelativeLocaleUrl(idioma, `articulos/${slugDe(articulo)}`)}>
-                  <time datetime={articulo.data.fecha.toISOString()}>
-                    {formatearFecha(articulo.data.fecha, idioma)}
-                  </time>
-                  <h3>
-                    {articulo.data.titulo}
-                    {articulo.data.borrador && <span class="borrador">borrador</span>}
-                  </h3>
-                  <p>{articulo.data.descripcion}</p>
+                  {/* Foto opcional. alt="" porque es decorativa: el título de la
+                      tarjeta ya dice a dónde lleva el enlace. <Image> la
+                      redimensiona y la convierte a WebP al compilar. */}
+                  {articulo.data.portada && (
+                    <Image
+                      class="tarjeta-foto"
+                      src={articulo.data.portada}
+                      alt=""
+                      width={640}
+                      densities={[1, 2]}
+                    />
+                  )}
+                  <div class="tarjeta-texto">
+                    <time datetime={articulo.data.fecha.toISOString()}>
+                      {formatearFecha(articulo.data.fecha, idioma)}
+                    </time>
+                    <h3>
+                      {articulo.data.titulo}
+                      {articulo.data.borrador && <span class="borrador">borrador</span>}
+                    </h3>
+                    <p>{articulo.data.descripcion}</p>
+                  </div>
                 </a>
               </li>
             ))}
@@ -81,7 +96,7 @@ const articulos = await obtenerArticulos(idioma);
   /* Cada artículo es una tarjeta clara que "flota" sobre el fondo crema */
   .tarjeta {
     display: block;
-    padding: 1.5rem 1.75rem;
+    overflow: hidden; /* Para que la foto respete las esquinas redondeadas */
     border: 1px solid var(--linea);
     border-radius: 12px;
     background: var(--color-tarjeta);
@@ -95,6 +110,21 @@ const articulos = await obtenerArticulos(idioma);
   .tarjeta:focus-visible {
     transform: translateY(-2px);
     box-shadow: 0 6px 18px rgb(38 51 46 / 0.1);
+  }
+
+  /* La foto ocupa todo el ancho de la tarjeta con proporción 16:9.
+     object-fit: cover recorta lo que sobre en vez de deformarla. */
+  .tarjeta-foto {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-bottom: 1px solid var(--linea);
+  }
+
+  .tarjeta-texto {
+    padding: 1.5rem 1.75rem;
   }
 
   .tarjeta time {

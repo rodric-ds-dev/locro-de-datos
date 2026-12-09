@@ -5,6 +5,7 @@
   y pie).
 */
 import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
 import BaseLayout from './BaseLayout.astro';
 import { formatearFecha, usarTraducciones } from '../i18n/ui';
 
@@ -13,11 +14,18 @@ interface Props {
 }
 
 const { articulo } = Astro.props;
-const { titulo, descripcion, fecha, actualizado, idioma } = articulo.data;
+const { titulo, descripcion, fecha, actualizado, idioma, portada, portadaAlt, portadaCredito } =
+  articulo.data;
 const t = usarTraducciones(idioma);
 ---
 
-<BaseLayout titulo={titulo} descripcion={descripcion}>
+<BaseLayout
+  titulo={titulo}
+  descripcion={descripcion}
+  imagen={portada}
+  imagenAlt={portadaAlt}
+  tipo="article"
+>
   <article class="articulo contenedor">
     <header class="articulo-cabecera columna-texto">
       <h1>{titulo}</h1>
@@ -34,6 +42,28 @@ const t = usarTraducciones(idioma);
         }
       </p>
     </header>
+
+    {/* Foto de portada: más ancha que el texto para darle protagonismo.
+        Se carga enseguida (no "lazy") porque es lo primero que se ve. */}
+    {
+      portada && (
+        <figure class="articulo-portada">
+          <Image
+            src={portada}
+            alt={portadaAlt ?? ''}
+            width={1024}
+            densities={[1, 2]}
+            loading="eager"
+            fetchpriority="high"
+          />
+          {portadaCredito && (
+            <figcaption>
+              {t('articulo.creditoFoto')} {portadaCredito}
+            </figcaption>
+          )}
+        </figure>
+      )
+    }
 
     <div class="articulo-cuerpo columna-texto">
       <slot />
@@ -62,6 +92,24 @@ const t = usarTraducciones(idioma);
     padding-bottom: 1.5rem;
     border-bottom: 1px solid var(--linea);
     font-size: 0.9rem;
+    color: var(--tinta-suave);
+  }
+
+  .articulo-portada {
+    max-width: var(--ancho-amplio);
+    margin: 0 auto 2.5rem;
+  }
+
+  .articulo-portada img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+  }
+
+  .articulo-portada figcaption {
+    margin-top: 0.5rem;
+    font-size: 0.85rem;
     color: var(--tinta-suave);
   }
 

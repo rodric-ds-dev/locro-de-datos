@@ -5,7 +5,7 @@
   la navegación, el pie de página, y un <slot /> donde va el contenido propio
   de cada página.
 */
-import { Font } from 'astro:assets';
+import { Font, getImage } from 'astro:assets';
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import '../styles/global.css';
 import { idiomaDesdeUrl, usarTraducciones } from '../i18n/ui';
@@ -16,13 +16,29 @@ interface Props {
   titulo?: string;
   /** Descripción corta para buscadores y redes sociales. */
   descripcion?: string;
+  /** Imagen para la vista previa al compartir el enlace (WhatsApp, redes…). */
+  imagen?: ImageMetadata;
+  /** Descripción de esa imagen. */
+  imagenAlt?: string;
+  /** "article" en los artículos; "website" en el resto de páginas. */
+  tipo?: 'website' | 'article';
 }
 
 const idioma = idiomaDesdeUrl(Astro.url);
 const t = usarTraducciones(idioma);
 
-const { titulo, descripcion = t('sitio.lema') } = Astro.props;
+const { titulo, descripcion = t('sitio.lema'), imagen, imagenAlt, tipo = 'website' } = Astro.props;
 const tituloCompleto = titulo ? `${titulo} · ${t('sitio.nombre')}` : t('sitio.nombre');
+
+// Vista previa al compartir (Open Graph). Las redes necesitan direcciones
+// completas (https://…), por eso se combinan con `site` de astro.config.mjs.
+const urlCanonica = new URL(Astro.url.pathname, Astro.site);
+// La imagen se recorta a 1200 × 630 px en JPG: el tamaño y formato que mejor
+// entienden WhatsApp, X, LinkedIn, Facebook… (Un SVG no se puede convertir y
+// esas apps no lo muestran, así que en ese caso no se pone imagen.)
+const imagenPrevia = imagen && imagen.format !== 'svg'
+  ? await getImage({ src: imagen, width: 1200, height: 630, fit: 'cover', format: 'jpg' })
+  : undefined;
 
 const enlaces = [
   { href: getRelativeLocaleUrl(idioma, ''), texto: t('nav.articulos') },
@@ -39,8 +55,27 @@ const anio = new Date().getFullYear();
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{tituloCompleto}</title>
     <meta name="description" content={descripcion} />
+    <link rel="canonical" href={urlCanonica} />
+
+    <!-- Open Graph: lo que leen las apps para armar la vista previa del enlace -->
+    <meta property="og:site_name" content={t('sitio.nombre')} />
+    <meta property="og:type" content={tipo} />
+    <meta property="og:url" content={urlCanonica} />
+    <meta property="og:locale" content={idioma === 'es' ? 'es_EC' : 'en_US'} />
     <meta property="og:title" content={tituloCompleto} />
     <meta property="og:description" content={descripcion} />
+    {
+      imagenPrevia && (
+        <>
+          <meta property="og:image" content={new URL(imagenPrevia.src, Astro.site)} />
+          <meta property="og:image:width" content="1200" />
+          <meta property="og:image:height" content="630" />
+          {imagenAlt && <meta property="og:image:alt" content={imagenAlt} />}
+        </>
+      )
+    }
+    <!-- X (Twitter): tarjeta con imagen grande si hay foto -->
+    <meta name="twitter:card" content={imagenPrevia ? 'summary_large_image' : 'summary'} />
     <!-- Color de la barra del navegador en el celular (= cilantro). Aquí no se
          pueden usar variables CSS, por eso va el hex. -->
     <meta name="theme-color" content="#285C43" />
